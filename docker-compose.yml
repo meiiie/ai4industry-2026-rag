@@ -1,0 +1,130 @@
+# AI4Industry Challenge 2026 — Isolated Offline Stack (NO external Internet egress)
+#
+# Competition GPU Preset A (Text-Only, fastest 128ms rerank + 1.0000 CRAG AUROC):
+#   cp configs/competition_gpu_text.env .env && docker compose --profile vllm up -d
+#
+# Competition GPU Preset B (Multimodal Schematics + Top-1 MRR 0.9792 via d1-2B + mmproj):
+#   cp configs/competition_gpu_multimodal.env .env && docker compose --profile vllm --profile d1 up -d
+#
+# Competition GPU Preset B+ (Adds optional Stage-2 LFM3-1.7B Deep Calculation Escalator, 4.0+1.7=5.7B <= 7B):
+#   docker compose --profile vllm --profile d1 --profile lfm3 up -d
+#
+# Local 4-8GB Laptop Profile:
+#   docker compose --profile ollama --profile d1 up -d
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - INDRAG_OFFLINE_ONLY=true
+      - INDRAG_MAX_MODEL_PARAMS_B=7.0
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./.models_cache:/app/.models_cache
+    networks:
+      - offline_net
+
+  # Primary Stage-1 Fast Solver: Qwen3-4B-Instruct-2507 (4.0B <= 7B, Apache-2.0)
+  # Use `--dtype half` on Turing T4 (SM 7.5) or `--dtype auto` on Ampere/Ada/Hopper
+  vllm:
+    image: vllm/vllm-openai:latest
+    profiles: ["vllm"]
+    environment:
+      - HF_HUB_OFFLINE=1
+    command: >
+      --model /models/${VLLM_MODEL_DIR:-Qwen3-4B-Instruct-2507}
+      --served-model-name ${INDRAG_LLM_MODEL:-Qwen/Qwen3-4B-Instruct-2507}
+      --dtype ${VLLM_DTYPE:-half}
+      --max-model-len 8192
+      --enable-prefix-caching
+      --gpu-memory-utilization ${VLLM_GPU_MEM_UTIL:-0.65}
+    volumes:
+      - ./models:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - offline_net
+
+  # Multimodal Schematic Solver (91.7% in 222ms) + Decision Reranker (`/v1/systemone`)
+  d1:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    profiles: ["d1"]
+    command: >
+      -m /models/${D1_GGUF_FILE:-d1-2B-Q8_0.gguf}
+      --mmproj /models/${D1_MMPROJ_FILE:-mmproj-d1-2B-Q8_0.gguf}
+      --host 0.0.0.0
+      --port 8089
+      -b 8192
+      -ub 8192
+      --ctx-size 8192
+      -np 1
+    volumes:
+      - ./.models_cache/d1-2B-GGUF:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - offline_net
+
+  # Optional Stage-2 Deep Calculation Escalator: LiquidAI LFM3-1.7B-Q8_0 (4.0B + 1.7B = 5.7B <= 7B)
+  lfm3:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    profiles: ["lfm3"]
+    command: >
+      -m /models/${LFM3_GGUF_FILE:-LFM3-1.7B-Q8_0.gguf}
+      --host 0.0.0.0
+      --port 8091
+      --ctx-size 8192
+      -np 2
+      --reasoning-format deepseek
+    volumes:
+      - ./.models_cache/LFM3-1.7B-GGUF:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - offline_net
+
+  # Local Dev Profile: Ollama (4GB+ VRAM laptops)
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ./ollama_models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - offline_net
+
+networks:
+  # `internal: true` blocks ALL external internet egress at Docker network layer!
+  offline_net:
+    driver: bridge
+    internal: true

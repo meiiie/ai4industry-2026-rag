@@ -1,0 +1,1302 @@
+{
+  "heavy_kb_vi_24": [
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "params_b": 4.0,
+      "mode": "Zero-Shot (No RAG)",
+      "config_name": "dev24_zeroshot_Qwen3-4B-Instruct-2507",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 23,
+      "accuracy": 0.9583,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 2254.82,
+      "p50_total_ms": 1907.34,
+      "p95_total_ms": 2649.44,
+      "mean_retrieval_ms": 0.0,
+      "mean_llm_ms": 2254.44,
+      "wall_time_sec": 54.23,
+      "retrieval_recall_at_k": 0.0,
+      "retrieval_mrr": 0.0,
+      "route_counts": {
+        "fast_logprob": 24
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 5,
+          "total": 6,
+          "accuracy": 0.8333
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": [
+        {
+          "id": "NET-01",
+          "category": "network",
+          "gold": "B",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Hai router OSPF kết nối trực tiếp qua đường cáp quang nhưng trạng thái lân cận liên tục kẹt ở EXSTART/EXCHANGE và log ghi nhận DBD retransmission. Nguyên nhân g"
+        }
+      ]
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "params_b": 4.0,
+      "mode": "Heavy RAG + Rerank + Adaptive",
+      "config_name": "dev24_heavyrag_Qwen3-4B-Instruct-2507",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 26969.06,
+      "p50_total_ms": 25029.81,
+      "p95_total_ms": 46393.45,
+      "mean_retrieval_ms": 15655.8,
+      "mean_llm_ms": 12574.5,
+      "wall_time_sec": 677.55,
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 0.9667,
+      "route_counts": {
+        "fast_logprob": 22,
+        "deep_cot": 2
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": []
+    }
+  ],
+  "vmlu_vi_tech_110": [
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "params_b": 4.0,
+      "mode": "Zero-Shot (Fast Logprob)",
+      "config_name": "vmlu110_zeroshot_Qwen3-4B-Instruct-2507",
+      "total_questions": 110,
+      "evaluated_with_gold": 110,
+      "correct": 82,
+      "accuracy": 0.7455,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 1442.01,
+      "p50_total_ms": 1432.51,
+      "p95_total_ms": 1786.13,
+      "mean_retrieval_ms": 0.0,
+      "mean_llm_ms": 1441.6,
+      "wall_time_sec": 158.66,
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "route_counts": {
+        "fast_logprob": 110
+      },
+      "per_category_accuracy": {
+        "applied_informatics": {
+          "correct": 14,
+          "total": 20,
+          "accuracy": 0.7
+        },
+        "computer_architecture": {
+          "correct": 19,
+          "total": 20,
+          "accuracy": 0.95
+        },
+        "computer_network": {
+          "correct": 14,
+          "total": 18,
+          "accuracy": 0.7778
+        },
+        "electrical_engineering": {
+          "correct": 14,
+          "total": 18,
+          "accuracy": 0.7778
+        },
+        "metrology_engineer": {
+          "correct": 7,
+          "total": 14,
+          "accuracy": 0.5
+        },
+        "operating_system": {
+          "correct": 14,
+          "total": 20,
+          "accuracy": 0.7
+        }
+      },
+      "wrong_examples": [
+        {
+          "id": "VMLU-20-0015",
+          "category": "operating_system",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Hệ điều hành Windows 10 cung cấp giao diện người dùng (User interface) theo dạng nào?"
+        },
+        {
+          "id": "VMLU-20-0016",
+          "category": "operating_system",
+          "gold": "D",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Lịch sử phát triển của Hệ điều hành bùng nổ trong theo thời đại công nghệ điện tử nào?"
+        },
+        {
+          "id": "VMLU-20-0018",
+          "category": "operating_system",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Đâu là ưu điểm chính của Hệ thống xử lý đa chương (multiprogramming system)?"
+        },
+        {
+          "id": "VMLU-20-0022",
+          "category": "operating_system",
+          "gold": "D",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Hệ điều hành nào sau đây đòi hỏi phải thực hiện đầy đủ các tác vụ: Quản lý tiến trình, Định thời CPU, Quản lý bộ nhớ, Quản lý cấp phát tài nguyên, Quản lý file?"
+        },
+        {
+          "id": "VMLU-11-0011",
+          "category": "applied_informatics",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Cho các số nguyên không dấu \nA = FA(16), \nB = 153(8), \nC = 200(10) \nHãy sắp xếp A, B, C theo thứ tự tăng dần"
+        },
+        {
+          "id": "VMLU-11-0013",
+          "category": "applied_informatics",
+          "gold": "A",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Giá trị số nhị phân 110101010 khi chuyển sang hệ thập lục phân (hệ cơ số đếm 16) sẽ bằng"
+        },
+        {
+          "id": "VMLU-11-0014",
+          "category": "applied_informatics",
+          "gold": "D",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Hãy cho biết sau đoạn lệnh sau biến a nhận giá trị bằng bao nhiêu? int a,b,c; b=10; c=20; a=b>c?100:200; A.a=0B.a=-1"
+        },
+        {
+          "id": "VMLU-11-0015",
+          "category": "applied_informatics",
+          "gold": "A",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Cho biết giá trị của các biến a,b,c sau khi thực hiện đoạn chương trình sau: int a,b,c; a=5; b=a++; c= a++ + ++b –1;"
+        },
+        {
+          "id": "VMLU-11-0020",
+          "category": "applied_informatics",
+          "gold": "A",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Windows: Cho biết cách xóa một tập tin hay thư mục mà không di chuyển vào Recycle Bin:"
+        },
+        {
+          "id": "VMLU-15-0008",
+          "category": "electrical_engineering",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Một BJT có cấu tạo để vùng base của nó rất mỏng và . . . . .."
+        },
+        {
+          "id": "VMLU-15-0015",
+          "category": "electrical_engineering",
+          "gold": "A",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Khi một chuyển mạch bằng BJT ngưng dẫn, thì V_{CE} xấp xỉ bằng . . . . . ."
+        },
+        {
+          "id": "VMLU-15-0016",
+          "category": "electrical_engineering",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Ba thông số quan trọng của BJT là beta, công suất tiêu tán lớn nhất, và . . . . . . . ."
+        },
+        {
+          "id": "VMLU-19-0005",
+          "category": "metrology_engineer",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Nếu các thiết bị đo có cùng cấp chính xác, thì phép đo trực tiếp có sai số:"
+        },
+        {
+          "id": "VMLU-19-0006",
+          "category": "metrology_engineer",
+          "gold": "B",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Để giảm nhỏ sai số hệ thống thường dùng phương pháp:"
+        },
+        {
+          "id": "VMLU-19-0009",
+          "category": "metrology_engineer",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Sai số tương đối là:"
+        },
+        {
+          "id": "VMLU-19-0011",
+          "category": "metrology_engineer",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Việc chuẩn hoá thiết bị đo thường được xác định theo:"
+        },
+        {
+          "id": "VMLU-19-0012",
+          "category": "metrology_engineer",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Một vôn kế có giới hạn đo 250V, dùng vôn kế này đo điện áp 200V thì vôn kế chỉ 210V. Sai số tương đối của phép đo là:"
+        },
+        {
+          "id": "VMLU-19-0013",
+          "category": "metrology_engineer",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Một vôn kế có sai số tầm đo ±1% ở tầm đo 300V, giới hạn sai số ở 120V là:"
+        },
+        {
+          "id": "VMLU-13-0006",
+          "category": "computer_network",
+          "gold": "B",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Lớp nào trong mô hình OSI thực hiện việc chọn đường và chuyển tiếp thông tin; thực hiện kiểm soát luồng dữ liệu và cắt/hợp dữ liệu?"
+        },
+        {
+          "id": "VMLU-13-0010",
+          "category": "computer_network",
+          "gold": "B",
+          "predicted": "A",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Số thập phân nào là đúng nhất cho số nhị phân 10011101 ?"
+        }
+      ]
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "params_b": 4.0,
+      "mode": "Heavy RAG (Hybrid RRF)",
+      "config_name": "vmlu110_rag_Qwen3-4B-Instruct-2507",
+      "total_questions": 110,
+      "evaluated_with_gold": 110,
+      "correct": 75,
+      "accuracy": 0.6818,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 7615.43,
+      "p50_total_ms": 8223.85,
+      "p95_total_ms": 10829.16,
+      "mean_retrieval_ms": 129.99,
+      "mean_llm_ms": 7485.23,
+      "wall_time_sec": 837.72,
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "route_counts": {
+        "fast_logprob": 110
+      },
+      "per_category_accuracy": {
+        "applied_informatics": {
+          "correct": 12,
+          "total": 20,
+          "accuracy": 0.6
+        },
+        "computer_architecture": {
+          "correct": 14,
+          "total": 20,
+          "accuracy": 0.7
+        },
+        "computer_network": {
+          "correct": 14,
+          "total": 18,
+          "accuracy": 0.7778
+        },
+        "electrical_engineering": {
+          "correct": 15,
+          "total": 18,
+          "accuracy": 0.8333
+        },
+        "metrology_engineer": {
+          "correct": 7,
+          "total": 14,
+          "accuracy": 0.5
+        },
+        "operating_system": {
+          "correct": 13,
+          "total": 20,
+          "accuracy": 0.65
+        }
+      },
+      "wrong_examples": [
+        {
+          "id": "VMLU-20-0013",
+          "category": "operating_system",
+          "gold": "A",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8784,
+          "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+          "question": "Để đáp ứng vai trò của Hệ điều hành, kiến trúc cơ bản của Hệ điều hành gồm các thành phần:"
+        },
+        {
+          "id": "VMLU-20-0016",
+          "category": "operating_system",
+          "gold": "D",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.7944,
+          "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+          "question": "Lịch sử phát triển của Hệ điều hành bùng nổ trong theo thời đại công nghệ điện tử nào?"
+        },
+        {
+          "id": "VMLU-20-0017",
+          "category": "operating_system",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8778,
+          "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+          "question": "Hệ điều hành thực hiện các tác vụ lần lượt theo những chỉ thị đã được xác định trướC. Tên gọi của Hệ điều hành đó là:"
+        },
+        {
+          "id": "VMLU-20-0019",
+          "category": "operating_system",
+          "gold": "B",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8548,
+          "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+          "question": "Mục dích chính của Hệ thống xử lý đa chương (multiprogramming system) là gì?"
+        },
+        {
+          "id": "VMLU-20-0022",
+          "category": "operating_system",
+          "gold": "D",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8375,
+          "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+          "question": "Hệ điều hành nào sau đây đòi hỏi phải thực hiện đầy đủ các tác vụ: Quản lý tiến trình, Định thời CPU, Quản lý bộ nhớ, Quản lý cấp phát tài nguyên, Quản lý file?"
+        },
+        {
+          "id": "VMLU-11-0012",
+          "category": "applied_informatics",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8767,
+          "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+          "question": "Giá trị của số thập phân 12.6875 trong hệ nhị phân là:"
+        },
+        {
+          "id": "VMLU-11-0013",
+          "category": "applied_informatics",
+          "gold": "A",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8023,
+          "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+          "question": "Giá trị số nhị phân 110101010 khi chuyển sang hệ thập lục phân (hệ cơ số đếm 16) sẽ bằng"
+        },
+        {
+          "id": "VMLU-11-0014",
+          "category": "applied_informatics",
+          "gold": "D",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.879,
+          "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+          "question": "Hãy cho biết sau đoạn lệnh sau biến a nhận giá trị bằng bao nhiêu? int a,b,c; b=10; c=20; a=b>c?100:200; A.a=0B.a=-1"
+        },
+        {
+          "id": "VMLU-11-0015",
+          "category": "applied_informatics",
+          "gold": "A",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.865,
+          "top_doc": "Guide",
+          "question": "Cho biết giá trị của các biến a,b,c sau khi thực hiện đoạn chương trình sau: int a,b,c; a=5; b=a++; c= a++ + ++b –1;"
+        },
+        {
+          "id": "VMLU-11-0020",
+          "category": "applied_informatics",
+          "gold": "A",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8609,
+          "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+          "question": "Windows: Cho biết cách xóa một tập tin hay thư mục mà không di chuyển vào Recycle Bin:"
+        },
+        {
+          "id": "VMLU-15-0015",
+          "category": "electrical_engineering",
+          "gold": "A",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8783,
+          "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+          "question": "Khi một chuyển mạch bằng BJT ngưng dẫn, thì V_{CE} xấp xỉ bằng . . . . . ."
+        },
+        {
+          "id": "VMLU-15-0016",
+          "category": "electrical_engineering",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.874,
+          "top_doc": "Guide",
+          "question": "Ba thông số quan trọng của BJT là beta, công suất tiêu tán lớn nhất, và . . . . . . . ."
+        },
+        {
+          "id": "VMLU-15-0020",
+          "category": "electrical_engineering",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8352,
+          "top_doc": "Guide",
+          "question": "Hệ số khuyếch đại điện áp của mạch khuyếch đại bằng BJT bằng . . . . . ."
+        },
+        {
+          "id": "VMLU-19-0005",
+          "category": "metrology_engineer",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8767,
+          "top_doc": "Guide",
+          "question": "Nếu các thiết bị đo có cùng cấp chính xác, thì phép đo trực tiếp có sai số:"
+        },
+        {
+          "id": "VMLU-19-0006",
+          "category": "metrology_engineer",
+          "gold": "B",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8778,
+          "top_doc": "Guide",
+          "question": "Để giảm nhỏ sai số hệ thống thường dùng phương pháp:"
+        },
+        {
+          "id": "VMLU-19-0009",
+          "category": "metrology_engineer",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.875,
+          "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+          "question": "Sai số tương đối là:"
+        },
+        {
+          "id": "VMLU-19-0011",
+          "category": "metrology_engineer",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8742,
+          "top_doc": "Guide",
+          "question": "Việc chuẩn hoá thiết bị đo thường được xác định theo:"
+        },
+        {
+          "id": "VMLU-19-0012",
+          "category": "metrology_engineer",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8269,
+          "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+          "question": "Một vôn kế có giới hạn đo 250V, dùng vôn kế này đo điện áp 200V thì vôn kế chỉ 210V. Sai số tương đối của phép đo là:"
+        },
+        {
+          "id": "VMLU-19-0013",
+          "category": "metrology_engineer",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8254,
+          "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+          "question": "Một vôn kế có sai số tầm đo ±1% ở tầm đo 300V, giới hạn sai số ở 120V là:"
+        },
+        {
+          "id": "VMLU-13-0008",
+          "category": "computer_network",
+          "gold": "D",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8323,
+          "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+          "question": "Lý do nào sau đây ảnh hưởng đến việc nghẽn mạch đối với mạng LAN?"
+        }
+      ]
+    }
+  ],
+  "cybermetric_100": [
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "params_b": 4.0,
+      "mode": "Zero-Shot (Fast Logprob)",
+      "config_name": "cyber100_zeroshot_Qwen3-4B-Instruct-2507",
+      "total_questions": 100,
+      "evaluated_with_gold": 100,
+      "correct": 84,
+      "accuracy": 0.84,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 876.31,
+      "p50_total_ms": 867.13,
+      "p95_total_ms": 1076.95,
+      "mean_retrieval_ms": 0.0,
+      "mean_llm_ms": 876.18,
+      "wall_time_sec": 87.64,
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "route_counts": {
+        "fast_logprob": 100
+      },
+      "per_category_accuracy": {
+        "cybermetric_net_ot": {
+          "correct": 84,
+          "total": 100,
+          "accuracy": 0.84
+        }
+      },
+      "wrong_examples": [
+        {
+          "id": "CM-0005",
+          "category": "cybermetric_net_ot",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What is the purpose of the Health Insurance Portability and Accountability Act (HIPAA)?"
+        },
+        {
+          "id": "CM-0013",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What is a weakness of key-logging spyware?"
+        },
+        {
+          "id": "CM-0062",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What is the main reason for the division of functionality into Delegated Path Discovery (DPD) and Delegated Path Validation (DPV) in the Server-based Certificat"
+        },
+        {
+          "id": "CM-0069",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What is a characteristic of misuse detection systems used in intrusion detection?"
+        },
+        {
+          "id": "CM-0079",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What process does identification and authentication coincide with in a network context?"
+        },
+        {
+          "id": "CM-0102",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "A",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What does the presence of the 'E' marker indicate in the context of the Ourmon bot-detection algorithm?"
+        },
+        {
+          "id": "CM-0114",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What order, from bottom to top, does the TCP/IP architecture use?"
+        },
+        {
+          "id": "CM-0157",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Which framework is structured in five aspects of security management: critical business applications, computer installations, networks, systems, and development"
+        },
+        {
+          "id": "CM-0170",
+          "category": "cybermetric_net_ot",
+          "gold": "D",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What does the Policy Constraints X.509 extension enable a CA to do?"
+        },
+        {
+          "id": "CM-0180",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Why is red/black separation important in emission security?"
+        },
+        {
+          "id": "CM-0183",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Which phase of risk assessment involves determining the presence and severity of the incident and taking decisive action?"
+        },
+        {
+          "id": "CM-0205",
+          "category": "cybermetric_net_ot",
+          "gold": "D",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Which type of metrics focuses on enhancing the maturation of processes within an Information Security Management System (ISMS)?"
+        },
+        {
+          "id": "CM-0237",
+          "category": "cybermetric_net_ot",
+          "gold": "D",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What is the correct sequence of events in the 3gpp authentication protocol?"
+        },
+        {
+          "id": "CM-0245",
+          "category": "cybermetric_net_ot",
+          "gold": "B",
+          "predicted": "A",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "Which mathematics defines the rules used for the bits and bytes that form the nervous system of any computer?"
+        },
+        {
+          "id": "CM-0258",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What are the key advantages of using an application service provider for a small and growing business?"
+        },
+        {
+          "id": "CM-0270",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.0,
+          "top_doc": null,
+          "question": "What is a fundamental design goal for a secure remote access system?"
+        }
+      ]
+    },
+    {
+      "model": "Qwen3-4B-Instruct-2507",
+      "params_b": 4.0,
+      "mode": "Heavy RAG (NIST+CCNA+ICS)",
+      "config_name": "cyber100_rag_Qwen3-4B-Instruct-2507",
+      "total_questions": 100,
+      "evaluated_with_gold": 100,
+      "correct": 81,
+      "accuracy": 0.81,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 6094.76,
+      "p50_total_ms": 5800.08,
+      "p95_total_ms": 7306.89,
+      "mean_retrieval_ms": 108.48,
+      "mean_llm_ms": 5987.22,
+      "wall_time_sec": 609.6,
+      "retrieval_recall_at_k": null,
+      "retrieval_mrr": null,
+      "route_counts": {
+        "fast_logprob": 99,
+        "deep_cot": 1
+      },
+      "per_category_accuracy": {
+        "cybermetric_net_ot": {
+          "correct": 81,
+          "total": 100,
+          "accuracy": 0.81
+        }
+      },
+      "wrong_examples": [
+        {
+          "id": "CM-0005",
+          "category": "cybermetric_net_ot",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8515,
+          "top_doc": "Guide",
+          "question": "What is the purpose of the Health Insurance Portability and Accountability Act (HIPAA)?"
+        },
+        {
+          "id": "CM-0013",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.874,
+          "top_doc": "Guide",
+          "question": "What is a weakness of key-logging spyware?"
+        },
+        {
+          "id": "CM-0062",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8188,
+          "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+          "question": "What is the main reason for the division of functionality into Delegated Path Discovery (DPD) and Delegated Path Validation (DPV) in the Server-based Certificat"
+        },
+        {
+          "id": "CM-0065",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8569,
+          "top_doc": "Guide",
+          "question": "Which key management system is recommended when using Secure Real-Time Transport Protocol (SRTP)?"
+        },
+        {
+          "id": "CM-0079",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8282,
+          "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+          "question": "What process does identification and authentication coincide with in a network context?"
+        },
+        {
+          "id": "CM-0091",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8495,
+          "top_doc": "Guide",
+          "question": "Which principle states that ciphertext should be transmittable by encoding text into 0’s and 1’s suitable for transmission and storage?"
+        },
+        {
+          "id": "CM-0102",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8418,
+          "top_doc": "Guide",
+          "question": "What does the presence of the 'E' marker indicate in the context of the Ourmon bot-detection algorithm?"
+        },
+        {
+          "id": "CM-0114",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "C",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8681,
+          "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+          "question": "What order, from bottom to top, does the TCP/IP architecture use?"
+        },
+        {
+          "id": "CM-0129",
+          "category": "cybermetric_net_ot",
+          "gold": "D",
+          "predicted": "A",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.873,
+          "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+          "question": "Which cloud service model allows for the deployment of cloud-based firewalls, load balancers, VLANs, and network services?"
+        },
+        {
+          "id": "CM-0130",
+          "category": "cybermetric_net_ot",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8691,
+          "top_doc": "Guide",
+          "question": "Where should the security department NOT report within the organization?"
+        },
+        {
+          "id": "CM-0146",
+          "category": "cybermetric_net_ot",
+          "gold": "D",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8895,
+          "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+          "question": "If you were to notice operating system commands inside a DNS request while looking at a packet capture, what might you be looking at?"
+        },
+        {
+          "id": "CM-0157",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8258,
+          "top_doc": "Guide",
+          "question": "Which framework is structured in five aspects of security management: critical business applications, computer installations, networks, systems, and development"
+        },
+        {
+          "id": "CM-0183",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8502,
+          "top_doc": "Guide",
+          "question": "Which phase of risk assessment involves determining the presence and severity of the incident and taking decisive action?"
+        },
+        {
+          "id": "CM-0205",
+          "category": "cybermetric_net_ot",
+          "gold": "D",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8432,
+          "top_doc": "Guide",
+          "question": "Which type of metrics focuses on enhancing the maturation of processes within an Information Security Management System (ISMS)?"
+        },
+        {
+          "id": "CM-0209",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8699,
+          "top_doc": "Guide",
+          "question": "What is the purpose of maintaining a business continuity plan?"
+        },
+        {
+          "id": "CM-0210",
+          "category": "cybermetric_net_ot",
+          "gold": "B",
+          "predicted": "D",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8672,
+          "top_doc": "Guide",
+          "question": "What is an important role of the senior management in the BCP process?"
+        },
+        {
+          "id": "CM-0245",
+          "category": "cybermetric_net_ot",
+          "gold": "B",
+          "predicted": "A",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8245,
+          "top_doc": "Guide",
+          "question": "Which mathematics defines the rules used for the bits and bytes that form the nervous system of any computer?"
+        },
+        {
+          "id": "CM-0258",
+          "category": "cybermetric_net_ot",
+          "gold": "C",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8137,
+          "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+          "question": "What are the key advantages of using an application service provider for a small and growing business?"
+        },
+        {
+          "id": "CM-0270",
+          "category": "cybermetric_net_ot",
+          "gold": "A",
+          "predicted": "B",
+          "route": "fast_logprob",
+          "retrieval_conf": 0.8776,
+          "top_doc": "Guide",
+          "question": "What is a fundamental design goal for a secure remote access system?"
+        }
+      ]
+    }
+  ],
+  "heavy_kb_ablation_qwen3": [
+    {
+      "config_name": "ablation_1_zero_shot_no_rag",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 1530.12,
+      "p50_total_ms": 1543.78,
+      "p95_total_ms": 1775.6,
+      "mean_retrieval_ms": 0.0,
+      "mean_llm_ms": 1529.99,
+      "wall_time_sec": 36.73,
+      "retrieval_recall_at_k": 0.0,
+      "retrieval_mrr": 0.0,
+      "route_counts": {
+        "fast_logprob": 24
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "config_name": "ablation_2_bm25_only",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 9908.0,
+      "p50_total_ms": 10179.57,
+      "p95_total_ms": 10516.94,
+      "mean_retrieval_ms": 1.99,
+      "mean_llm_ms": 9905.85,
+      "wall_time_sec": 237.8,
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 1.0,
+      "route_counts": {
+        "fast_logprob": 24
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "config_name": "ablation_3_dense_only",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 8300.59,
+      "p50_total_ms": 8264.28,
+      "p95_total_ms": 10605.68,
+      "mean_retrieval_ms": 37.34,
+      "mean_llm_ms": 8263.09,
+      "wall_time_sec": 199.22,
+      "retrieval_recall_at_k": 0.75,
+      "retrieval_mrr": 0.7188,
+      "route_counts": {
+        "fast_logprob": 24
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "config_name": "ablation_4_hybrid_rrf",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 9072.84,
+      "p50_total_ms": 9680.31,
+      "p95_total_ms": 11085.45,
+      "mean_retrieval_ms": 37.18,
+      "mean_llm_ms": 9035.52,
+      "wall_time_sec": 217.75,
+      "retrieval_recall_at_k": 0.9583,
+      "retrieval_mrr": 0.9306,
+      "route_counts": {
+        "fast_logprob": 24
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "config_name": "ablation_5_hybrid_rerank_choice_fast",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 20266.65,
+      "p50_total_ms": 20525.24,
+      "p95_total_ms": 22368.65,
+      "mean_retrieval_ms": 11110.15,
+      "mean_llm_ms": 9156.36,
+      "wall_time_sec": 486.41,
+      "retrieval_recall_at_k": 0.9583,
+      "retrieval_mrr": 0.9583,
+      "route_counts": {
+        "fast_logprob": 24
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": []
+    },
+    {
+      "config_name": "ablation_6_full_adaptive_fast_deep",
+      "total_questions": 24,
+      "evaluated_with_gold": 24,
+      "correct": 24,
+      "accuracy": 1.0,
+      "parseable_rate": 1.0,
+      "error_count": 0,
+      "mean_total_ms": 24595.7,
+      "p50_total_ms": 22439.38,
+      "p95_total_ms": 45255.02,
+      "mean_retrieval_ms": 13290.77,
+      "mean_llm_ms": 12351.5,
+      "wall_time_sec": 615.44,
+      "retrieval_recall_at_k": 1.0,
+      "retrieval_mrr": 0.9667,
+      "route_counts": {
+        "fast_logprob": 22,
+        "deep_cot": 2
+      },
+      "per_category_accuracy": {
+        "hardware_os": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "network": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": 6,
+          "total": 6,
+          "accuracy": 1.0
+        }
+      },
+      "wrong_examples": []
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "config_name": "cyber100_zeroshot_LFM3-1.7B",
+  "total_questions": 100,
+  "evaluated_with_gold": 100,
+  "correct": 56,
+  "accuracy": 0.56,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 268.82,
+  "p50_total_ms": 248.45,
+  "p95_total_ms": 360.05,
+  "mean_retrieval_ms": 0.0,
+  "mean_llm_ms": 268.71,
+  "wall_time_sec": 26.89,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 100
+  },
+  "per_category_accuracy": {
+    "cybermetric_net_ot": {
+      "correct": 56,
+      "total": 100,
+      "accuracy": 0.56
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "CM-0011",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which statement below is correct regarding VLANs?"
+    },
+    {
+      "id": "CM-0013",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is a weakness of key-logging spyware?"
+    },
+    {
+      "id": "CM-0039",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the implication of finding a fragment of ciphertext that matches the pattern of a known plaintext in cryptanalysis of RED cipher machines?"
+    },
+    {
+      "id": "CM-0049",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What are the three possible port status values returned by nmap?"
+    },
+    {
+      "id": "CM-0050",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is an example of a brute force attack?"
+    },
+    {
+      "id": "CM-0062",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the main reason for the division of functionality into Delegated Path Discovery (DPD) and Delegated Path Validation (DPV) in the Server-based Certificat"
+    },
+    {
+      "id": "CM-0064",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "The Transport Layer Security (TLS) 1.0 protocol is based on which Protocol Specification?"
+    },
+    {
+      "id": "CM-0067",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which layer 4 transport protocol addresses in the IP header field by using a numeric value?"
+    },
+    {
+      "id": "CM-0069",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is a characteristic of misuse detection systems used in intrusion detection?"
+    },
+    {
+      "id": "CM-0077",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What mechanism is used in sensor networks to reduce energy consumption by combining data from different sensor nodes?"
+    },
+    {
+      "id": "CM-0079",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What process does identification and authentication coincide with in a network context?"
+    },
+    {
+      "id": "CM-0083",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which of the following is an important principle of physical security?"
+    },
+    {
+      "id": "CM-0085",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the main advantage of behavior-based IDSs?"
+    },
+    {
+      "id": "CM-0088",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which category of firewall filters is based on packet header data only?"
+    },
+    {
+      "id": "CM-0091",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which principle states that ciphertext should be transmittable by encoding text into 0’s and 1’s suitable for transmission and storage?"
+    },
+    {
+      "id": "CM-0096",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which access control model uses assigned labels to identify access and supports hierarchical, compartmentalized, and hybrid environments?"
+    },
+    {
+      "id": "CM-0098",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the main focus of an IT system security training program?"
+    },
+    {
+      "id": "CM-0103",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What mode allows the capture of wireless traffic without being associated with a specific network?"
+    },
+    {
+      "id": "CM-0114",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What order, from bottom to top, does the TCP/IP architecture use?"
+    },
+    {
+      "id": "CM-0116",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is crucial for preserving end-to-end confidentiality in wireless Internet transactions, with applications that are developed using the Wireless Application"
+    }
+  ]
+}

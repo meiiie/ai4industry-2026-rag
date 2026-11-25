@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "gpu_info": "index, name, memory.total [MiB], driver_version\n0, Tesla T4, 15360 MiB, 580.178.04\n1, Tesla T4, 15360 MiB, 580.178.04",
+    "gpu_assignment": {
+      "primary": 1,
+      "secondary": 1
+    },
+    "llama_devices": "Available devices:\n  CUDA0: Tesla T4 (14911 MiB, 3512 MiB free)\n  CUDA1: Tesla T4 (14911 MiB, 14702 MiB free)",
+    "total_questions": 596,
+    "suite_counts": {
+      "in_kb_industrial_vi": 24,
+      "multimodal_schematics_vi": 12,
+      "vmlu_hard_vi": 110,
+      "cybermetric_expert_300": 300,
+      "mmlu_hard_cs_ee_150": 150
+    },
+    "index_build_sec": 86.94,
+    "phase1_retrieval_686": {
+      "wall_sec": 105.37,
+      "ms_per_q": 176.8,
+      "crag_kept_by_suite": {
+        "in_kb_industrial_vi": 24,
+        "multimodal_schematics_vi": 11,
+        "vmlu_hard_vi": 10,
+        "cybermetric_expert_300": 109,
+        "mmlu_hard_cs_ee_150": 20
+      },
+      "crag_filtered_empty_by_suite": {
+        "multimodal_schematics_vi": 1,
+        "vmlu_hard_vi": 100,
+        "cybermetric_expert_300": 191,
+        "mmlu_hard_cs_ee_150": 130
+      }
+    },
+    "qwen_stage1_warmup": {
+      "text": "C",
+      "has_logprobs": true,
+      "choice_probs": {
+        "A": 0.0,
+        "B": 0.0,
+        "C": 0.9985,
+        "D": 0.0015
+      },
+      "latency_ms": 39862.25
+    },
+    "paired_stage1_fast_floor": {
+      "correct": "476/596",
+      "accuracy": 0.7987
+    },
+    "lfm3_escalated_subset_wall_sec": 727.95,
+    "escalated_count": 84
+  },
+  "compliance": {
+    "champion_a": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "offline_flag",
+          "passed": true,
+          "detail": "offline_only=True"
+        },
+        {
+          "name": "llm_param_cap_7b",
+          "passed": true,
+          "detail": "model=Qwen/Qwen3-4B-Instruct-2507, declared=4.0B, inferred=4.0B (cap=7.0B)"
+        },
+        {
+          "name": "local_endpoints_only",
+          "passed": true,
+          "detail": "llm=http://127.0.0.1:8000/v1, deep=shared, emb=http://127.0.0.1:11434, rerank=in-process, d1_mm=http://127.0.0.1:8089"
+        },
+        {
+          "name": "static_zero_cloud_web_imports",
+          "passed": true,
+          "detail": "clean"
+        },
+        {
+          "name": "license_attribution_present",
+          "passed": true,
+          "detail": "THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "name": "zero_agpl_carryover",
+          "passed": true,
+          "detail": "clean"
+        }
+      ]
+    },
+    "champion_b": {
+      "passed": true,
+      "checks": [
+        {
+          "name": "offline_flag",
+          "passed": true,
+          "detail": "offline_only=True"
+        },
+        {
+          "name": "llm_param_cap_7b",
+          "passed": true,
+          "detail": "model=Qwen/Qwen3-4B-Instruct-2507, declared=4.0B, inferred=4.0B (cap=7.0B); deep=LiquidAI/LFM3-1.7B-GGUF (1.7B)"
+        },
+        {
+          "name": "local_endpoints_only",
+          "passed": true,
+          "detail": "llm=http://127.0.0.1:8000/v1, deep=http://127.0.0.1:8091/v1, emb=http://127.0.0.1:11434, rerank=in-process, d1_mm=http://127.0.0.1:8089"
+        },
+        {
+          "name": "static_zero_cloud_web_imports",
+          "passed": true,
+          "detail": "clean"
+        },
+        {
+          "name": "license_attribution_present",
+          "passed": true,
+          "detail": "THIRD_PARTY_NOTICES.md"
+        },
+        {
+          "name": "zero_agpl_carryover",
+          "passed": true,
+          "detail": "clean"
+        }
+      ]
+    }
+  },
+  "runs": {
+    "run1_calib_champion_a_qwen_cot": {
+      "name": "CALIBRATED CHAMPION A (margin<0.98, Qwen3-4B CoT + d1 MM, 596 Qs)",
+      "total_questions": 596,
+      "overall_correct": "489/596",
+      "overall_accuracy": 0.8205,
+      "error_count": 0,
+      "phase2_solve_wall_sec": 426.47,
+      "total_e2e_wall_sec": 531.84,
+      "route_counts": {
+        "fast_logprob": 500,
+        "d1_multimodal": 12,
+        "deep_cot": 81,
+        "fallback": 3
+      },
+      "llm_latency_ms": {
+        "mean": 2833.3,
+        "p50": 287.4,
+        "p95": 18022.0
+      },
+      "total_latency_ms": {
+        "mean": 3011.9,
+        "p50": 430.9,
+        "p95": 18327.0
+      },
+      "by_suite": {
+        "cybermetric_expert_300": {
+          "correct": "248/300",
+          "accuracy": 0.8267,
+          "routes": {
+            "fast_logprob": 278,
+            "deep_cot": 22
+          },
+          "mean_llm_ms": 1570.2
+        },
+        "in_kb_industrial_vi": {
+          "correct": "24/24",
+          "accuracy": 1.0,
+          "routes": {
+            "fast_logprob": 24
+          },
+          "mean_llm_ms": 3096.1
+        },
+        "mmlu_hard_cs_ee_150": {
+          "correct": "118/150",
+          "accuracy": 0.7867,
+          "routes": {
+            "fast_logprob": 111,
+            "deep_cot": 36,
+            "fallback": 3
+          },
+          "mean_llm_ms": 4663.9
+        },
+        "multimodal_schematics_vi": {
+          "correct": "11/12",
+          "accuracy": 0.9167,
+          "routes": {
+            "d1_multimodal": 12
+          },
+          "mean_llm_ms": 7326.6
+        },
+        "vmlu_hard_vi": {
+          "correct": "88/110",
+          "accuracy": 0.8,
+          "routes": {
+            "fast_logprob": 87,
+            "deep_cot": 23
+          },
+          "mean_llm_ms": 3234.6
+        }
+      },
+      "per_category": {
+        "cybermetric_net_ot": {
+          "correct": "199/238",
+          "accuracy": 0.8361
+        },
+        "cybermetric_sec": {
+          "correct": "49/62",
+          "accuracy": 0.7903
+        },
+        "diagram_hw": {
+          "correct": "1/1",
+          "accuracy": 1.0
+        },
+        "diagram_network": {
+          "correct": "3/4",
+          "accuracy": 0.75
+        },
+        "diagram_ot": {
+          "correct": "2/2",
+          "accuracy": 1.0
+        },
+        "diagram_plc": {
+          "correct": "5/5",
+          "accuracy": 1.0
+        },
+        "hardware_os": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "mmlu_college_computer_science": {
+          "correct": "35/50",
+          "accuracy": 0.7
+        },
+        "mmlu_computer_security": {
+          "correct": "41/50",
+          "accuracy": 0.82
+        },
+        "mmlu_electrical_engineering": {
+          "correct": "42/50",
+          "accuracy": 0.84
+        },
+        "network": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "vmlu_applied_informatics": {
+          "correct": "16/20",
+          "accuracy": 0.8
+        },
+        "vmlu_computer_architecture": {
+          "correct": "18/20",
+          "accuracy": 0.9
+        },
+        "vmlu_computer_network": {
+          "correct": "17/18",
+          "accuracy": 0.9444
+        },
+        "vmlu_electrical_engineering": {
+          "correct": "14/18",
+          "accuracy": 0.7778
+        },
+        "vmlu_metrology_engineer": {
+          "correct": "8/14",
+          "accuracy": 0.5714
+        },
+        "vmlu_operating_system": {
+          "correct": "15/20",
+          "accuracy": 0.75
+        }
+      }
+    },
+    "run2_calib_champion_b_lfm3_thinking": {
+      "name": "CALIBRATED CHAMPION B (margin<0.98, LFM3-1.7B Thinking on 84 Qs, 596 Qs)",
+      "total_questions": 596,
+      "overall_correct": "486/596",
+      "overall_accuracy": 0.8154,
+      "error_count": 0,
+      "phase2_solve_wall_sec": 805.69,
+      "total_e2e_wall_sec": 911.06,
+      "route_counts": {
+        "fast_logprob": 500,
+        "d1_multimodal": 12,
+        "fallback": 34,
+        "deep_cot": 50
+      },
+      "llm_latency_ms": {
+        "mean": 5309.9,
+        "p50": 287.4,
+        "p95": 41644.6
+      },
+      "total_latency_ms": {
+        "mean": 5488.4,
+        "p50": 430.9,
+        "p95": 41821.1
+      },
+      "by_suite": {
+        "cybermetric_expert_300": {
+          "correct": "245/300",
+          "accuracy": 0.8167,
+          "routes": {
+            "fast_logprob": 278,
+            "deep_cot": 13,
+            "fallback": 9
+          },
+          "mean_llm_ms": 2873.5
+        },
+        "in_kb_industrial_vi": {
+          "correct": "24/24",
+          "accuracy": 1.0,
+          "routes": {
+            "fast_logprob": 24
+          },
+          "mean_llm_ms": 3096.1
+        },
+        "mmlu_hard_cs_ee_150": {
+          "correct": "117/150",
+          "accuracy": 0.78,
+          "routes": {
+            "fast_logprob": 111,
+            "fallback": 20,
+            "deep_cot": 19
+          },
+          "mean_llm_ms": 9110.5
+        },
+        "multimodal_schematics_vi": {
+          "correct": "11/12",
+          "accuracy": 0.9167,
+          "routes": {
+            "d1_multimodal": 12
+          },
+          "mean_llm_ms": 7326.6
+        },
+        "vmlu_hard_vi": {
+          "correct": "89/110",
+          "accuracy": 0.8091,
+          "routes": {
+            "fast_logprob": 87,
+            "fallback": 5,
+            "deep_cot": 18
+          },
+          "mean_llm_ms": 7034.8
+        }
+      },
+      "per_category": {
+        "cybermetric_net_ot": {
+          "correct": "197/238",
+          "accuracy": 0.8277
+        },
+        "cybermetric_sec": {
+          "correct": "48/62",
+          "accuracy": 0.7742
+        },
+        "diagram_hw": {
+          "correct": "1/1",
+          "accuracy": 1.0
+        },
+        "diagram_network": {
+          "correct": "3/4",
+          "accuracy": 0.75
+        },
+        "diagram_ot": {
+          "correct": "2/2",
+          "accuracy": 1.0
+        },
+        "diagram_plc": {
+          "correct": "5/5",
+          "accuracy": 1.0
+        },
+        "hardware_os": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "mmlu_college_computer_science": {
+          "correct": "35/50",
+          "accuracy": 0.7
+        },
+        "mmlu_computer_security": {
+          "correct": "41/50",
+          "accuracy": 0.82
+        },
+        "mmlu_electrical_engineering": {
+          "correct": "41/50",
+          "accuracy": 0.82
+        },
+        "network": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "ot_security": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "plc_scada": {
+          "correct": "6/6",
+          "accuracy": 1.0
+        },
+        "vmlu_applied_informatics": {
+          "correct": "16/20",
+          "accuracy": 0.8
+        },
+        "vmlu_computer_architecture": {
+          "correct": "18/20",
+          "accuracy": 0.9
+        },
+        "vmlu_computer_network": {
+          "correct": "16/18",
+          "accuracy": 0.8889
+        },
+        "vmlu_electrical_engineering": {
+          "correct": "15/18",
+          "accuracy": 0.8333
+        },
+        "vmlu_metrology_engineer": {
+          "correct": "8/14",
+          "accuracy": 0.5714
+        },
+        "vmlu_operating_system": {
+          "correct": "16/20",
+          "accuracy": 0.8
+        }
+      }
+    }
+  }
+}

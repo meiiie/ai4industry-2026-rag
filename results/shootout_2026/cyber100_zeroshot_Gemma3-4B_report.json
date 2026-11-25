@@ -1,0 +1,229 @@
+{
+  "config_name": "cyber100_zeroshot_Gemma3-4B",
+  "total_questions": 100,
+  "evaluated_with_gold": 100,
+  "correct": 74,
+  "accuracy": 0.74,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 1224.39,
+  "p50_total_ms": 1215.29,
+  "p95_total_ms": 1428.76,
+  "mean_retrieval_ms": 0.0,
+  "mean_llm_ms": 1224.24,
+  "wall_time_sec": 122.45,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 100
+  },
+  "per_category_accuracy": {
+    "cybermetric_net_ot": {
+      "correct": 74,
+      "total": 100,
+      "accuracy": 0.74
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "CM-0005",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the purpose of the Health Insurance Portability and Accountability Act (HIPAA)?"
+    },
+    {
+      "id": "CM-0060",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which display filter for Wireshark shows all TCP packets containing the word facebook?"
+    },
+    {
+      "id": "CM-0062",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the main reason for the division of functionality into Delegated Path Discovery (DPD) and Delegated Path Validation (DPV) in the Server-based Certificat"
+    },
+    {
+      "id": "CM-0069",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is a characteristic of misuse detection systems used in intrusion detection?"
+    },
+    {
+      "id": "CM-0079",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What process does identification and authentication coincide with in a network context?"
+    },
+    {
+      "id": "CM-0089",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "An ethical hacker is sending TCP packets to a machine with the SYN flag set. None of the SYN/ACK responses on open ports is being answered. Which type of port s"
+    },
+    {
+      "id": "CM-0091",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which principle states that ciphertext should be transmittable by encoding text into 0’s and 1’s suitable for transmission and storage?"
+    },
+    {
+      "id": "CM-0095",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the function of the Presentation layer in the OSI model?"
+    },
+    {
+      "id": "CM-0096",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which access control model uses assigned labels to identify access and supports hierarchical, compartmentalized, and hybrid environments?"
+    },
+    {
+      "id": "CM-0102",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What does the presence of the 'E' marker indicate in the context of the Ourmon bot-detection algorithm?"
+    },
+    {
+      "id": "CM-0108",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is the primary purpose of communications intelligence?"
+    },
+    {
+      "id": "CM-0114",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What order, from bottom to top, does the TCP/IP architecture use?"
+    },
+    {
+      "id": "CM-0116",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "What is crucial for preserving end-to-end confidentiality in wireless Internet transactions, with applications that are developed using the Wireless Application"
+    },
+    {
+      "id": "CM-0117",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Why is the Tunnel mode preferred for VPNs in IPsec?"
+    },
+    {
+      "id": "CM-0130",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Where should the security department NOT report within the organization?"
+    },
+    {
+      "id": "CM-0137",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which protocol is commonly used for securing web traffic by providing confidentiality, integrity, and authentication mechanisms at the transport layer?"
+    },
+    {
+      "id": "CM-0146",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "If you were to notice operating system commands inside a DNS request while looking at a packet capture, what might you be looking at?"
+    },
+    {
+      "id": "CM-0157",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which framework is structured in five aspects of security management: critical business applications, computer installations, networks, systems, and development"
+    },
+    {
+      "id": "CM-0181",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Bob is attempting to sniff a wired network in his first pen test contract. He sees only traffic from the segment he is connected to. What can Bob do to gather a"
+    },
+    {
+      "id": "CM-0183",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Which phase of risk assessment involves determining the presence and severity of the incident and taking decisive action?"
+    }
+  ]
+}

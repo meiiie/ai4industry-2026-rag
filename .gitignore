@@ -1,0 +1,48 @@
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local machine environment files (keep .env.example and configs/*.env tracked!)
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+*apikey*.txt
+kaggle.json
+access_token
+
+# Local model caches, compiled binaries, and heavy runtime indices/PDFs
+.models_cache/
+models/
+ollama_models/
+bin/
+data/index/
+data/index_*/
+data/kb_heavy/
+data/raw_pdfs/
+
+# Throwaway prototypes, Kaggle staging, and raw server logs
+scratch/
+*.log
+*.tmp
+
+# Vendored third-party agent skills & personal local overrides
+.agents/
+AGENTS.local.md
+CLAUDE.local.md
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,220 @@
+{
+  "config_name": "cyber100_rag_Qwen3-4B-Instruct-2507",
+  "total_questions": 100,
+  "evaluated_with_gold": 100,
+  "correct": 81,
+  "accuracy": 0.81,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 6094.76,
+  "p50_total_ms": 5800.08,
+  "p95_total_ms": 7306.89,
+  "mean_retrieval_ms": 108.48,
+  "mean_llm_ms": 5987.22,
+  "wall_time_sec": 609.6,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 99,
+    "deep_cot": 1
+  },
+  "per_category_accuracy": {
+    "cybermetric_net_ot": {
+      "correct": 81,
+      "total": 100,
+      "accuracy": 0.81
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "CM-0005",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8515,
+      "top_doc": "Guide",
+      "question": "What is the purpose of the Health Insurance Portability and Accountability Act (HIPAA)?"
+    },
+    {
+      "id": "CM-0013",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.874,
+      "top_doc": "Guide",
+      "question": "What is a weakness of key-logging spyware?"
+    },
+    {
+      "id": "CM-0062",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8188,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "What is the main reason for the division of functionality into Delegated Path Discovery (DPD) and Delegated Path Validation (DPV) in the Server-based Certificat"
+    },
+    {
+      "id": "CM-0065",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8569,
+      "top_doc": "Guide",
+      "question": "Which key management system is recommended when using Secure Real-Time Transport Protocol (SRTP)?"
+    },
+    {
+      "id": "CM-0079",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8282,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "What process does identification and authentication coincide with in a network context?"
+    },
+    {
+      "id": "CM-0091",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8495,
+      "top_doc": "Guide",
+      "question": "Which principle states that ciphertext should be transmittable by encoding text into 0’s and 1’s suitable for transmission and storage?"
+    },
+    {
+      "id": "CM-0102",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8418,
+      "top_doc": "Guide",
+      "question": "What does the presence of the 'E' marker indicate in the context of the Ourmon bot-detection algorithm?"
+    },
+    {
+      "id": "CM-0114",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8681,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "What order, from bottom to top, does the TCP/IP architecture use?"
+    },
+    {
+      "id": "CM-0129",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.873,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "Which cloud service model allows for the deployment of cloud-based firewalls, load balancers, VLANs, and network services?"
+    },
+    {
+      "id": "CM-0130",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8691,
+      "top_doc": "Guide",
+      "question": "Where should the security department NOT report within the organization?"
+    },
+    {
+      "id": "CM-0146",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8895,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "If you were to notice operating system commands inside a DNS request while looking at a packet capture, what might you be looking at?"
+    },
+    {
+      "id": "CM-0157",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8258,
+      "top_doc": "Guide",
+      "question": "Which framework is structured in five aspects of security management: critical business applications, computer installations, networks, systems, and development"
+    },
+    {
+      "id": "CM-0183",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8502,
+      "top_doc": "Guide",
+      "question": "Which phase of risk assessment involves determining the presence and severity of the incident and taking decisive action?"
+    },
+    {
+      "id": "CM-0205",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8432,
+      "top_doc": "Guide",
+      "question": "Which type of metrics focuses on enhancing the maturation of processes within an Information Security Management System (ISMS)?"
+    },
+    {
+      "id": "CM-0209",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8699,
+      "top_doc": "Guide",
+      "question": "What is the purpose of maintaining a business continuity plan?"
+    },
+    {
+      "id": "CM-0210",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8672,
+      "top_doc": "Guide",
+      "question": "What is an important role of the senior management in the BCP process?"
+    },
+    {
+      "id": "CM-0245",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8245,
+      "top_doc": "Guide",
+      "question": "Which mathematics defines the rules used for the bits and bytes that form the nervous system of any computer?"
+    },
+    {
+      "id": "CM-0258",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8137,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "What are the key advantages of using an application service provider for a small and growing business?"
+    },
+    {
+      "id": "CM-0270",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8776,
+      "top_doc": "Guide",
+      "question": "What is a fundamental design goal for a secure remote access system?"
+    }
+  ]
+}

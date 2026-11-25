@@ -1,0 +1,229 @@
+{
+  "config_name": "cyber100_rag_LFM3-1.7B",
+  "total_questions": 100,
+  "evaluated_with_gold": 100,
+  "correct": 31,
+  "accuracy": 0.31,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 1109.33,
+  "p50_total_ms": 1044.46,
+  "p95_total_ms": 1697.7,
+  "mean_retrieval_ms": 111.22,
+  "mean_llm_ms": 997.95,
+  "wall_time_sec": 111.03,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 100
+  },
+  "per_category_accuracy": {
+    "cybermetric_net_ot": {
+      "correct": 31,
+      "total": 100,
+      "accuracy": 0.31
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "CM-0005",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8515,
+      "top_doc": "Guide",
+      "question": "What is the purpose of the Health Insurance Portability and Accountability Act (HIPAA)?"
+    },
+    {
+      "id": "CM-0011",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8703,
+      "top_doc": "Guide",
+      "question": "Which statement below is correct regarding VLANs?"
+    },
+    {
+      "id": "CM-0020",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.878,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "Which protocol at the Transport layer uses connectionless communication?"
+    },
+    {
+      "id": "CM-0030",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8467,
+      "top_doc": "Guide",
+      "question": "What is a botnet?"
+    },
+    {
+      "id": "CM-0032",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8425,
+      "top_doc": "Guide",
+      "question": "Why is it important to keep software and systems updated?"
+    },
+    {
+      "id": "CM-0039",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.7975,
+      "top_doc": "Guide",
+      "question": "What is the implication of finding a fragment of ciphertext that matches the pattern of a known plaintext in cryptanalysis of RED cipher machines?"
+    },
+    {
+      "id": "CM-0049",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8602,
+      "top_doc": "Guide",
+      "question": "What are the three possible port status values returned by nmap?"
+    },
+    {
+      "id": "CM-0050",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8351,
+      "top_doc": "Guide",
+      "question": "What is an example of a brute force attack?"
+    },
+    {
+      "id": "CM-0057",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8696,
+      "top_doc": "Guide",
+      "question": "What distinguishes VPN technology from traditional remote access solutions?"
+    },
+    {
+      "id": "CM-0064",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8734,
+      "top_doc": "Guide",
+      "question": "The Transport Layer Security (TLS) 1.0 protocol is based on which Protocol Specification?"
+    },
+    {
+      "id": "CM-0067",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8714,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "Which layer 4 transport protocol addresses in the IP header field by using a numeric value?"
+    },
+    {
+      "id": "CM-0069",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8688,
+      "top_doc": "Guide",
+      "question": "What is a characteristic of misuse detection systems used in intrusion detection?"
+    },
+    {
+      "id": "CM-0071",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8756,
+      "top_doc": "Guide",
+      "question": "Which type of intrusion detection system is installed on hosts to be monitored and watches for suspicious processes and activity?"
+    },
+    {
+      "id": "CM-0074",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8502,
+      "top_doc": "Guide",
+      "question": "What is the main goal of an investigative plan for a computer crime?"
+    },
+    {
+      "id": "CM-0077",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8484,
+      "top_doc": "Guide",
+      "question": "What mechanism is used in sensor networks to reduce energy consumption by combining data from different sensor nodes?"
+    },
+    {
+      "id": "CM-0079",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8282,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "What process does identification and authentication coincide with in a network context?"
+    },
+    {
+      "id": "CM-0083",
+      "category": "cybermetric_net_ot",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8743,
+      "top_doc": "Guide",
+      "question": "Which of the following is an important principle of physical security?"
+    },
+    {
+      "id": "CM-0085",
+      "category": "cybermetric_net_ot",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8743,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "What is the main advantage of behavior-based IDSs?"
+    },
+    {
+      "id": "CM-0088",
+      "category": "cybermetric_net_ot",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8765,
+      "top_doc": "Guide",
+      "question": "Which category of firewall filters is based on packet header data only?"
+    },
+    {
+      "id": "CM-0089",
+      "category": "cybermetric_net_ot",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8597,
+      "top_doc": "Guide",
+      "question": "An ethical hacker is sending TCP packets to a machine with the SYN flag set. None of the SYN/ACK responses on open ports is being answered. Which type of port s"
+    }
+  ]
+}

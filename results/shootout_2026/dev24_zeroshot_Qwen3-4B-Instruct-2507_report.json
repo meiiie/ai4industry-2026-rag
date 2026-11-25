@@ -1,0 +1,54 @@
+{
+  "config_name": "dev24_zeroshot_Qwen3-4B-Instruct-2507",
+  "total_questions": 24,
+  "evaluated_with_gold": 24,
+  "correct": 23,
+  "accuracy": 0.9583,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 2254.82,
+  "p50_total_ms": 1907.34,
+  "p95_total_ms": 2649.44,
+  "mean_retrieval_ms": 0.0,
+  "mean_llm_ms": 2254.44,
+  "wall_time_sec": 54.23,
+  "retrieval_recall_at_k": 0.0,
+  "retrieval_mrr": 0.0,
+  "route_counts": {
+    "fast_logprob": 24
+  },
+  "per_category_accuracy": {
+    "hardware_os": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "network": {
+      "correct": 5,
+      "total": 6,
+      "accuracy": 0.8333
+    },
+    "ot_security": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "plc_scada": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "NET-01",
+      "category": "network",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hai router OSPF kết nối trực tiếp qua đường cáp quang nhưng trạng thái lân cận liên tục kẹt ở EXSTART/EXCHANGE và log ghi nhận DBD retransmission. Nguyên nhân g"
+    }
+  ]
+}

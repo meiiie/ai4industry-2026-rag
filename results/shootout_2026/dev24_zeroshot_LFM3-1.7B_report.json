@@ -1,0 +1,94 @@
+{
+  "config_name": "dev24_zeroshot_LFM3-1.7B",
+  "total_questions": 24,
+  "evaluated_with_gold": 24,
+  "correct": 19,
+  "accuracy": 0.7917,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 365.14,
+  "p50_total_ms": 311.12,
+  "p95_total_ms": 374.2,
+  "mean_retrieval_ms": 0.0,
+  "mean_llm_ms": 365.03,
+  "wall_time_sec": 8.84,
+  "retrieval_recall_at_k": 0.0,
+  "retrieval_mrr": 0.0,
+  "route_counts": {
+    "fast_logprob": 24
+  },
+  "per_category_accuracy": {
+    "hardware_os": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "network": {
+      "correct": 5,
+      "total": 6,
+      "accuracy": 0.8333
+    },
+    "ot_security": {
+      "correct": 5,
+      "total": 6,
+      "accuracy": 0.8333
+    },
+    "plc_scada": {
+      "correct": 3,
+      "total": 6,
+      "accuracy": 0.5
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "NET-06",
+      "category": "network",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Log trên switch phân phối liên tục xuất hiện thông báo %CDP-4-NATIVE_VLAN_MISMATCH giữa hai switch đấu nối Trunk chuẩn IEEE 802.1Q. Cách khắc phục chuẩn xác là "
+    },
+    {
+      "id": "PLC-01",
+      "category": "plc_scada",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Trạm SCADA vẫn ping ICMP thành công tới PLC tại 192.168.10.25 nhưng toàn bộ tag Modbus/TCP báo Comm Fail / Bad Quality. Cổng tường lửa nào cần kiểm tra mở đầu t"
+    },
+    {
+      "id": "PLC-05",
+      "category": "plc_scada",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Trên PLC Siemens S7-1200, đèn BF LED nhấp nháy đỏ liên tục trong khi CPU vẫn có nguồn 24VDC ổn định. Đèn này cảnh báo sự cố gì?"
+    },
+    {
+      "id": "PLC-06",
+      "category": "plc_scada",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Driver SCADA kết nối tới PLC Siemens S7-1200 qua giao thức S7comm (ISO-TSAP). Cặp thông số cổng mặc định và vị trí Rack/Slot chuẩn của S7-1200 là gì?"
+    },
+    {
+      "id": "SEC-04",
+      "category": "ot_security",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Để phòng ngừa nguy cơ mã độc kiểu TRITON/TRISIS ghi đè logic vào bộ điều khiển an toàn SIS (Safety Instrumented System) trong lúc nhà máy đang vận hành bình thư"
+    }
+  ]
+}

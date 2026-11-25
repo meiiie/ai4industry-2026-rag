@@ -1,0 +1,144 @@
+{
+  "config_name": "vmlu30_d1_cascade_crag_qwen3_4b",
+  "total_questions": 30,
+  "evaluated_with_gold": 30,
+  "correct": 21,
+  "accuracy": 0.7,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 9810.45,
+  "p50_total_ms": 9454.91,
+  "p95_total_ms": 13650.88,
+  "mean_retrieval_ms": 7919.73,
+  "mean_llm_ms": 1890.58,
+  "wall_time_sec": 296.75,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 30
+  },
+  "per_category_accuracy": {
+    "applied_informatics": {
+      "correct": 4,
+      "total": 5,
+      "accuracy": 0.8
+    },
+    "computer_architecture": {
+      "correct": 3,
+      "total": 5,
+      "accuracy": 0.6
+    },
+    "computer_network": {
+      "correct": 3,
+      "total": 5,
+      "accuracy": 0.6
+    },
+    "electrical_engineering": {
+      "correct": 4,
+      "total": 5,
+      "accuracy": 0.8
+    },
+    "metrology_engineer": {
+      "correct": 2,
+      "total": 5,
+      "accuracy": 0.4
+    },
+    "operating_system": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "VMLU-11-0011",
+      "category": "applied_informatics",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Cho các số nguyên không dấu \nA = FA(16), \nB = 153(8), \nC = 200(10) \nHãy sắp xếp A, B, C theo thứ tự tăng dần"
+    },
+    {
+      "id": "VMLU-12-0009",
+      "category": "computer_architecture",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.5202,
+      "top_doc": "Cẩm nang An toàn Thông tin Công nghiệp (OT / ICS Cybersecurity — IEC 62443 & NIST SP 800-82)",
+      "question": "Trong các bộ phận sau, bộ phận nào không thuộc bộ xử lý trung tâm:"
+    },
+    {
+      "id": "VMLU-12-0011",
+      "category": "computer_architecture",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.5541,
+      "top_doc": "Cẩm nang An toàn Thông tin Công nghiệp (OT / ICS Cybersecurity — IEC 62443 & NIST SP 800-82)",
+      "question": "Trong các bộ phận sau, bộ phận nào thuộc bộ xử lý trung tâm:"
+    },
+    {
+      "id": "VMLU-13-0008",
+      "category": "computer_network",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.686,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Lý do nào sau đây ảnh hưởng đến việc nghẽn mạch đối với mạng LAN?"
+    },
+    {
+      "id": "VMLU-13-0010",
+      "category": "computer_network",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.7963,
+      "top_doc": "Cisco CCNA Networking Reference Corpus (Public Dataset)",
+      "question": "Số thập phân nào là đúng nhất cho số nhị phân 10011101 ?"
+    },
+    {
+      "id": "VMLU-15-0008",
+      "category": "electrical_engineering",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Một BJT có cấu tạo để vùng base của nó rất mỏng và . . . . .."
+    },
+    {
+      "id": "VMLU-19-0005",
+      "category": "metrology_engineer",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Nếu các thiết bị đo có cùng cấp chính xác, thì phép đo trực tiếp có sai số:"
+    },
+    {
+      "id": "VMLU-19-0006",
+      "category": "metrology_engineer",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Để giảm nhỏ sai số hệ thống thường dùng phương pháp:"
+    },
+    {
+      "id": "VMLU-19-0009",
+      "category": "metrology_engineer",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Sai số tương đối là:"
+    }
+  ]
+}

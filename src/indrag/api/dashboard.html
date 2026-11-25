@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI4Industry 2026 — Industrial RAG-MCQ Inspector</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:24px; }
+    .wrap { max-width:1180px; margin:0 auto; display:grid; gap:18px; }
+    .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#1e293b; border:1px solid #334155; color:var(--accent); }
+    .badge.ok { color:var(--ok); border-color:#14532d; background:#052e16; }
+    .grid { display:grid; grid-template-columns: 1fr 1.15fr; gap:18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    h1 { margin:0; font-size:20px; }
+    h2 { margin:0 0 12px; font-size:15px; color:#f3f4f6; }
+    label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
+    textarea, input { width:100%; background:#0f172a; color:var(--text); border:1px solid #334155; border-radius:8px; padding:10px; font-size:14px; }
+    textarea { min-height:92px; resize:vertical; }
+    .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    button { margin-top:14px; background:var(--accent); color:#0b1120; border:0; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:0.5; cursor:wait; }
+    .answer-box { display:flex; align-items:center; gap:16px; padding:14px; background:#0f172a; border-radius:10px; border:1px solid #1e3a5f; margin-bottom:14px; }
+    .letter { width:52px; height:52px; border-radius:12px; background:var(--ok); color:#052e16; font-size:28px; font-weight:800; display:grid; place-items:center; }
+    .meta-row { display:flex; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:4px; }
+    .chunk { border:1px solid var(--border); background:#0f172a; border-radius:8px; padding:12px; margin-bottom:10px; }
+    .chunk-head { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--accent); margin-bottom:6px; flex-wrap:wrap; }
+    .scores { font-family:ui-monospace, Consolas, monospace; font-size:11px; color:#cbd5e1; }
+    pre { white-space:pre-wrap; word-break:break-word; margin:0; font-size:13px; line-height:1.45; color:#d1d5db; }
+    .probs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0; }
+    .prob-cell { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:8px; text-align:center; font-size:12px; }
+    .bar { height:5px; background:#1f2937; border-radius:4px; overflow:hidden; margin-top:5px; }
+    .bar > div { height:100%; background:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1>AI4Industry 2026 — Industrial RAG-MCQ Inspector</h1>
+        <div id="sysMeta" style="font-size:12px;color:#9ca3af;margin-top:4px">Đang kiểm tra hệ thống offline...</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="badge ok" id="offlineBadge">100% OFFLINE</span>
+        <span class="badge" id="modelBadge">LLM <= 7B</span>
+        <span class="badge" id="parserBadge">OCRia-nano-1</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Câu hỏi tình huống kỹ thuật (A/B/C/D)</h2>
+        <label>Mô tả triệu chứng / Log lỗi / Thông số</label>
+        <textarea id="q">SCADA vẫn ping được PLC Siemens S7-1200 tại 192.168.10.25 nhưng toàn bộ tag Modbus/TCP hiển thị trạng thái Comm Fail / Bad Quality. Cần kiểm tra cổng tường lửa nào đầu tiên?</textarea>
+        <div class="opts">
+          <div><label>A</label><input id="optA" value="UDP/161 (SNMP)" /></div>
+          <div><label>B</label><input id="optB" value="TCP/502 (Modbus/TCP)" /></div>
+          <div><label>C</label><input id="optC" value="TCP/22 (SSH)" /></div>
+          <div><label>D</label><input id="optD" value="UDP/53 (DNS)" /></div>
+        </div>
+        <button id="solveBtn" onclick="solve()">Chẩn đoán & Truy xuất bằng chứng</button>
+      </div>
+
+      <div class="card">
+        <h2>Kết quả suy luận & Bằng chứng RAG</h2>
+        <div id="result">
+          <div style="color:#9ca3af;font-size:13px">Nhập câu hỏi và bấm <b>Chẩn đoán</b> để xem điểm BM25, Dense, Cross-Encoder, đường dẫn Fast/Deep và trích dẫn tài liệu.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+async function loadHealth() {
+  try {
+    const r = await fetch('/health');
+    const h = await r.json();
+    document.getElementById('sysMeta').textContent =
+      `Index: ${h.index_loaded ? 'READY' : 'NOT LOADED'} | Embedding: ${h.embedding_model} | Reranker: ${h.reranker_model}`;
+    document.getElementById('modelBadge').textContent = `${h.llm_model} (${h.llm_declared_params_b}B)`;
+    document.getElementById('parserBadge').textContent = h.parser_backend;
+    document.getElementById('offlineBadge').textContent = h.offline_only ? '100% OFFLINE' : 'NON-OFFLINE';
+  } catch (e) {
+    document.getElementById('sysMeta').textContent = 'Không kết nối được /health';
+  }
+}
+
+async function solve() {
+  const btn = document.getElementById('solveBtn');
+  btn.disabled = true;
+  document.getElementById('result').innerHTML = '<div style="color:#38bdf8">Đang truy xuất hybrid + rerank + suy luận...</div>';
+  try {
+    const payload = {
+      id: 'demo-1',
+      question: document.getElementById('q').value,
+      options: {
+        A: document.getElementById('optA').value,
+        B: document.getElementById('optB').value,
+        C: document.getElementById('optC').value,
+        D: document.getElementById('optD').value,
+      }
+    };
+    const res = await fetch('/api/v1/solve', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(payload)
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.detail || JSON.stringify(d));
+
+    let probsHtml = '';
+    if (d.choice_probs && Object.keys(d.choice_probs).length) {
+      probsHtml = '<div class="probs">' + ['A','B','C','D'].map(k => {
+        const p = ((d.choice_probs[k] || 0) * 100).toFixed(1);
+        return `<div class="prob-cell"><b>${k}</b>: ${p}%<div class="bar"><div style="width:${p}%"></div></div></div>`;
+      }).join('') + '</div>';
+    }
+
+    const chunksHtml = (d.retrieved_chunks || []).map((c, idx) => `
+      <div class="chunk">
+        <div class="chunk-head">
+          <span>[${idx+1}] ${c.doc_title} ${c.heading ? '| ' + c.heading : ''} (Trang ${c.page_number})</span>
+          <span class="scores">Final:${c.final_score} | Rerank:${c.rerank_score} | BM25:${c.bm25_score} | Dense:${c.dense_score}</span>
+        </div>
+        ${c.matched_codes && c.matched_codes.length ? `<div style="font-size:11px;color:#22c55e;margin-bottom:4px">Mã khớp: ${c.matched_codes.join(', ')}</div>` : ''}
+        <pre>${(c.content || '').replace(/</g, '&lt;')}</pre>
+      </div>
+    `).join('');
+
+    document.getElementById('result').innerHTML = `
+      <div class="answer-box">
+        <div class="letter">${d.predicted_answer}</div>
+        <div>
+          <div style="font-weight:700">Lộ trình: ${d.route_taken}</div>
+          <div class="meta-row">
+            <span>Tổng: ${d.total_ms} ms</span>
+            <span>Retrieval: ${d.retrieval_ms} ms</span>
+            <span>LLM: ${d.llm_ms} ms</span>
+            <span>RetConf: ${d.retrieval_confidence}</span>
+            <span>Margin: ${d.confidence_margin}</span>
+          </div>
+        </div>
+      </div>
+      ${probsHtml}
+      ${d.reasoning ? `<div class="chunk"><div class="chunk-head"><span>Lập luận / Đầu ra LLM</span></div><pre>${d.reasoning.replace(/</g, '&lt;')}</pre></div>` : ''}
+      <h2 style="margin-top:12px">Bằng chứng truy xuất (Top-${(d.retrieved_chunks||[]).length})</h2>
+      ${chunksHtml}
+    `;
+  } catch (e) {
+    document.getElementById('result').innerHTML = `<div style="color:#f87171">Lỗi: ${e.message}</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+loadHealth();
+</script>
+</body>
+</html>

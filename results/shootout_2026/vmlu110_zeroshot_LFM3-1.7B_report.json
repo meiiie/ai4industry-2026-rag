@@ -1,0 +1,254 @@
+{
+  "config_name": "vmlu110_zeroshot_LFM3-1.7B",
+  "total_questions": 110,
+  "evaluated_with_gold": 110,
+  "correct": 45,
+  "accuracy": 0.4091,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 260.86,
+  "p50_total_ms": 257.25,
+  "p95_total_ms": 331.83,
+  "mean_retrieval_ms": 0.0,
+  "mean_llm_ms": 260.76,
+  "wall_time_sec": 28.7,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 110
+  },
+  "per_category_accuracy": {
+    "applied_informatics": {
+      "correct": 7,
+      "total": 20,
+      "accuracy": 0.35
+    },
+    "computer_architecture": {
+      "correct": 4,
+      "total": 20,
+      "accuracy": 0.2
+    },
+    "computer_network": {
+      "correct": 10,
+      "total": 18,
+      "accuracy": 0.5556
+    },
+    "electrical_engineering": {
+      "correct": 7,
+      "total": 18,
+      "accuracy": 0.3889
+    },
+    "metrology_engineer": {
+      "correct": 9,
+      "total": 14,
+      "accuracy": 0.6429
+    },
+    "operating_system": {
+      "correct": 8,
+      "total": 20,
+      "accuracy": 0.4
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "VMLU-20-0007",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Kernel của Hệ điều hành là gì?"
+    },
+    {
+      "id": "VMLU-20-0009",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Trong hệ thống máy tính, người dùng phát lệnh cho Hệ điều hành thực thi thông qua lớp nào?"
+    },
+    {
+      "id": "VMLU-20-0010",
+      "category": "operating_system",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Vai trò của trình biên dịch (Compilers) bên trong một Hệ điều hành là gì?"
+    },
+    {
+      "id": "VMLU-20-0013",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Để đáp ứng vai trò của Hệ điều hành, kiến trúc cơ bản của Hệ điều hành gồm các thành phần:"
+    },
+    {
+      "id": "VMLU-20-0014",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Terminal trong Hệ điều hành Linux là dạng gì?"
+    },
+    {
+      "id": "VMLU-20-0015",
+      "category": "operating_system",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hệ điều hành Windows 10 cung cấp giao diện người dùng (User interface) theo dạng nào?"
+    },
+    {
+      "id": "VMLU-20-0016",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Lịch sử phát triển của Hệ điều hành bùng nổ trong theo thời đại công nghệ điện tử nào?"
+    },
+    {
+      "id": "VMLU-20-0017",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hệ điều hành thực hiện các tác vụ lần lượt theo những chỉ thị đã được xác định trướC. Tên gọi của Hệ điều hành đó là:"
+    },
+    {
+      "id": "VMLU-20-0019",
+      "category": "operating_system",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Mục dích chính của Hệ thống xử lý đa chương (multiprogramming system) là gì?"
+    },
+    {
+      "id": "VMLU-20-0020",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Điều kiện nào sau đây KHÔNG CẦN cho hoạt động đa chương của hệ điều hành?"
+    },
+    {
+      "id": "VMLU-20-0021",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Phát biểu nào sau đây KHÔNG ĐÚNG với hệ thống chia sẻ thời gian (time-sharing)?"
+    },
+    {
+      "id": "VMLU-20-0022",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hệ điều hành nào sau đây đòi hỏi phải thực hiện đầy đủ các tác vụ: Quản lý tiến trình, Định thời CPU, Quản lý bộ nhớ, Quản lý cấp phát tài nguyên, Quản lý file?"
+    },
+    {
+      "id": "VMLU-11-0007",
+      "category": "applied_informatics",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Chức năng chính của tập các thanh ghi (Registers) là:"
+    },
+    {
+      "id": "VMLU-11-0008",
+      "category": "applied_informatics",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Một máy tính sử dụng bộ vi xử lý Intel Pentium có độ rộng của đường bus địa chỉ (Address Bus) là 32 bit. Hỏi với máy tính này, dung lượng tối đa của bộ nhớ chín"
+    },
+    {
+      "id": "VMLU-11-0009",
+      "category": "applied_informatics",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Phần khai báo biến sau trong C chiếm bao nhiêu byte trong bộ nhớ Var int M1[100]; char M2[100];"
+    },
+    {
+      "id": "VMLU-11-0010",
+      "category": "applied_informatics",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Kết quả của biểu thức 2*3+4/2>3 && 3<5 || 10<9 sẽ bằng"
+    },
+    {
+      "id": "VMLU-11-0011",
+      "category": "applied_informatics",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Cho các số nguyên không dấu \nA = FA(16), \nB = 153(8), \nC = 200(10) \nHãy sắp xếp A, B, C theo thứ tự tăng dần"
+    },
+    {
+      "id": "VMLU-11-0014",
+      "category": "applied_informatics",
+      "gold": "D",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hãy cho biết sau đoạn lệnh sau biến a nhận giá trị bằng bao nhiêu? int a,b,c; b=10; c=20; a=b>c?100:200; A.a=0B.a=-1"
+    },
+    {
+      "id": "VMLU-11-0016",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Windows: Thao tác làm thay đổi ảnh nền cho Win XP:"
+    },
+    {
+      "id": "VMLU-11-0019",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Windows: Để máy tính có thể làm việc được, hệ điều hành cần nạp vào:"
+    }
+  ]
+}

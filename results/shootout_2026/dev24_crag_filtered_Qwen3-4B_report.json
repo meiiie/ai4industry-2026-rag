@@ -1,0 +1,43 @@
+{
+  "config_name": "dev24_crag_filtered_Qwen3-4B",
+  "total_questions": 24,
+  "evaluated_with_gold": 24,
+  "correct": 24,
+  "accuracy": 1.0,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 9903.53,
+  "p50_total_ms": 10612.83,
+  "p95_total_ms": 11815.26,
+  "mean_retrieval_ms": 137.35,
+  "mean_llm_ms": 9765.75,
+  "wall_time_sec": 237.79,
+  "retrieval_recall_at_k": 0.9583,
+  "retrieval_mrr": 0.9097,
+  "route_counts": {
+    "fast_logprob": 24
+  },
+  "per_category_accuracy": {
+    "hardware_os": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "network": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "ot_security": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "plc_scada": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    }
+  },
+  "wrong_examples": []
+}

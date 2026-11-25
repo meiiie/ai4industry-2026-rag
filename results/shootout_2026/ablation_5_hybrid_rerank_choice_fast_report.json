@@ -1,0 +1,43 @@
+{
+  "config_name": "ablation_5_hybrid_rerank_choice_fast",
+  "total_questions": 24,
+  "evaluated_with_gold": 24,
+  "correct": 24,
+  "accuracy": 1.0,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 20266.65,
+  "p50_total_ms": 20525.24,
+  "p95_total_ms": 22368.65,
+  "mean_retrieval_ms": 11110.15,
+  "mean_llm_ms": 9156.36,
+  "wall_time_sec": 486.41,
+  "retrieval_recall_at_k": 0.9583,
+  "retrieval_mrr": 0.9583,
+  "route_counts": {
+    "fast_logprob": 24
+  },
+  "per_category_accuracy": {
+    "hardware_os": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "network": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "ot_security": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "plc_scada": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    }
+  },
+  "wrong_examples": []
+}

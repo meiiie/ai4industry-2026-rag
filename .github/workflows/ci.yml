@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-test-compliance:
+    name: Lint, Test & Offline Compliance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Install Vietnamese Unicode font for PDF OCR test
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+
+      - name: Install project and dev dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv -e ".[dev]"
+
+      - name: Pull OCRia-nano-1 CPU weights (~48 MB, SHA-256 verified)
+        run: .venv/bin/lit models pull ocria-nano
+
+      - name: Ruff lint check
+        run: .venv/bin/ruff check src harness tests
+
+      - name: Run unit & integration tests (zero-GPU)
+        run: .venv/bin/pytest -v
+
+      - name: Verify offline compliance audit (default + competition GPU presets)
+        run: |
+          .venv/bin/indrag audit-offline
+          .venv/bin/indrag audit-offline --env-file configs/competition_gpu_text.env
+          .venv/bin/indrag audit-offline --env-file configs/competition_gpu_multimodal.env
+
+  docker-compose-validate:
+    name: Validate Offline Docker Compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate compose profiles & air-gapped network
+        run: |
+          cp configs/competition_gpu_text.env .env
+          docker compose --profile vllm --profile d1 --profile lfm3 --profile ollama config --quiet
+          grep -q "internal: true" docker-compose.yml

@@ -1,0 +1,254 @@
+{
+  "config_name": "vmlu110_rag_LFM3-1.7B",
+  "total_questions": 110,
+  "evaluated_with_gold": 110,
+  "correct": 28,
+  "accuracy": 0.2545,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 1201.78,
+  "p50_total_ms": 1216.01,
+  "p95_total_ms": 1729.6,
+  "mean_retrieval_ms": 139.66,
+  "mean_llm_ms": 1062.0,
+  "wall_time_sec": 132.21,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 110
+  },
+  "per_category_accuracy": {
+    "applied_informatics": {
+      "correct": 4,
+      "total": 20,
+      "accuracy": 0.2
+    },
+    "computer_architecture": {
+      "correct": 4,
+      "total": 20,
+      "accuracy": 0.2
+    },
+    "computer_network": {
+      "correct": 6,
+      "total": 18,
+      "accuracy": 0.3333
+    },
+    "electrical_engineering": {
+      "correct": 3,
+      "total": 18,
+      "accuracy": 0.1667
+    },
+    "metrology_engineer": {
+      "correct": 5,
+      "total": 14,
+      "accuracy": 0.3571
+    },
+    "operating_system": {
+      "correct": 6,
+      "total": 20,
+      "accuracy": 0.3
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "VMLU-20-0007",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8748,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Kernel của Hệ điều hành là gì?"
+    },
+    {
+      "id": "VMLU-20-0008",
+      "category": "operating_system",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8385,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Shell của Hệ điều hành là gì?"
+    },
+    {
+      "id": "VMLU-20-0009",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.817,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Trong hệ thống máy tính, người dùng phát lệnh cho Hệ điều hành thực thi thông qua lớp nào?"
+    },
+    {
+      "id": "VMLU-20-0010",
+      "category": "operating_system",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8559,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Vai trò của trình biên dịch (Compilers) bên trong một Hệ điều hành là gì?"
+    },
+    {
+      "id": "VMLU-20-0013",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8784,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Để đáp ứng vai trò của Hệ điều hành, kiến trúc cơ bản của Hệ điều hành gồm các thành phần:"
+    },
+    {
+      "id": "VMLU-20-0014",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8634,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Terminal trong Hệ điều hành Linux là dạng gì?"
+    },
+    {
+      "id": "VMLU-20-0016",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.7944,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Lịch sử phát triển của Hệ điều hành bùng nổ trong theo thời đại công nghệ điện tử nào?"
+    },
+    {
+      "id": "VMLU-20-0017",
+      "category": "operating_system",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8778,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Hệ điều hành thực hiện các tác vụ lần lượt theo những chỉ thị đã được xác định trướC. Tên gọi của Hệ điều hành đó là:"
+    },
+    {
+      "id": "VMLU-20-0018",
+      "category": "operating_system",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8606,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Đâu là ưu điểm chính của Hệ thống xử lý đa chương (multiprogramming system)?"
+    },
+    {
+      "id": "VMLU-20-0020",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8773,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Điều kiện nào sau đây KHÔNG CẦN cho hoạt động đa chương của hệ điều hành?"
+    },
+    {
+      "id": "VMLU-20-0021",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8767,
+      "top_doc": "Guide",
+      "question": "Phát biểu nào sau đây KHÔNG ĐÚNG với hệ thống chia sẻ thời gian (time-sharing)?"
+    },
+    {
+      "id": "VMLU-20-0022",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8375,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Hệ điều hành nào sau đây đòi hỏi phải thực hiện đầy đủ các tác vụ: Quản lý tiến trình, Định thời CPU, Quản lý bộ nhớ, Quản lý cấp phát tài nguyên, Quản lý file?"
+    },
+    {
+      "id": "VMLU-11-0007",
+      "category": "applied_informatics",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8587,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Chức năng chính của tập các thanh ghi (Registers) là:"
+    },
+    {
+      "id": "VMLU-11-0008",
+      "category": "applied_informatics",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.864,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Một máy tính sử dụng bộ vi xử lý Intel Pentium có độ rộng của đường bus địa chỉ (Address Bus) là 32 bit. Hỏi với máy tính này, dung lượng tối đa của bộ nhớ chín"
+    },
+    {
+      "id": "VMLU-11-0009",
+      "category": "applied_informatics",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8223,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Phần khai báo biến sau trong C chiếm bao nhiêu byte trong bộ nhớ Var int M1[100]; char M2[100];"
+    },
+    {
+      "id": "VMLU-11-0010",
+      "category": "applied_informatics",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8773,
+      "top_doc": "Guide",
+      "question": "Kết quả của biểu thức 2*3+4/2>3 && 3<5 || 10<9 sẽ bằng"
+    },
+    {
+      "id": "VMLU-11-0012",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8767,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Giá trị của số thập phân 12.6875 trong hệ nhị phân là:"
+    },
+    {
+      "id": "VMLU-11-0013",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.8023,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Giá trị số nhị phân 110101010 khi chuyển sang hệ thập lục phân (hệ cơ số đếm 16) sẽ bằng"
+    },
+    {
+      "id": "VMLU-11-0014",
+      "category": "applied_informatics",
+      "gold": "D",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.879,
+      "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+      "question": "Hãy cho biết sau đoạn lệnh sau biến a nhận giá trị bằng bao nhiêu? int a,b,c; b=10; c=20; a=b>c?100:200; A.a=0B.a=-1"
+    },
+    {
+      "id": "VMLU-11-0015",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.865,
+      "top_doc": "Guide",
+      "question": "Cho biết giá trị của các biến a,b,c sau khi thực hiện đoạn chương trình sau: int a,b,c; a=5; b=a++; c= a++ + ++b –1;"
+    }
+  ]
+}

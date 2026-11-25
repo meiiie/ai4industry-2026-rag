@@ -1,0 +1,811 @@
+{
+  "meta": {
+    "gpu_info": "index, name, memory.total [MiB], driver_version\n0, Tesla T4, 15360 MiB, 580.178.04\n1, Tesla T4, 15360 MiB, 580.178.04",
+    "cuda_header": "Wed Nov 25 05:24:18 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |",
+    "counts": {
+      "dev24": 24,
+      "vmlu110": 110,
+      "cyber100": 100,
+      "diag12": 12,
+      "chunks": 2966,
+      "parents": 2067
+    },
+    "llama_cpp_mode": "prebuilt-b12716-cuda12.8"
+  },
+  "experiments": {
+    "exp1_gpu_retrieval_and_rerank": {
+      "bge_m3_index_sec_2966_chunks": 35.29,
+      "stage1_retrieval_dev24": {
+        "bm25s_only": {
+          "n": 24,
+          "recall_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "mrr_at_4": 1.0
+        },
+        "bge_m3_dense_only": {
+          "n": 24,
+          "recall_at_1": 0.9167,
+          "recall_at_4": 0.9583,
+          "mrr_at_4": 0.9306
+        },
+        "bge_m3_sparse_only": {
+          "n": 24,
+          "recall_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "mrr_at_4": 1.0
+        },
+        "bge_m3_dense_plus_sparse": {
+          "n": 24,
+          "recall_at_1": 0.9583,
+          "recall_at_4": 1.0,
+          "mrr_at_4": 0.9792
+        },
+        "hybrid_bm25s_plus_bge_m3_full": {
+          "n": 24,
+          "recall_at_1": 1.0,
+          "recall_at_4": 1.0,
+          "mrr_at_4": 1.0
+        }
+      },
+      "reranker_gpu_shootout": {
+        "bge_reranker_v2_m3_cuda_fp16": {
+          "ranking": {
+            "n": 24,
+            "recall_at_1": 0.9167,
+            "recall_at_4": 1.0,
+            "mrr_at_4": 0.9514
+          },
+          "latency_ms": {
+            "mean": 135.3,
+            "p50": 128.5,
+            "p95": 162.1,
+            "min": 109.1,
+            "max": 171.9
+          },
+          "wall_dev24_sec": 3.25,
+          "crag_calibration": {
+            "in_kb_top1_mean": 0.8627,
+            "in_kb_top1_min": 0.2991,
+            "out_kb_top1_mean": 0.0555,
+            "auroc_in_vs_out": 1.0,
+            "in_kept_025": 24,
+            "out_drop_025": 20,
+            "in_kept_050": 22,
+            "out_drop_050": 20
+          },
+          "errors": 0
+        },
+        "d1_2b_q8_fanout_cuda": {
+          "ranking": {
+            "n": 24,
+            "recall_at_1": 0.9167,
+            "recall_at_4": 1.0,
+            "mrr_at_4": 0.9514
+          },
+          "latency_ms": {
+            "mean": 564.0,
+            "p50": 571.3,
+            "p95": 602.6,
+            "min": 474.4,
+            "max": 607.8
+          },
+          "wall_dev24_sec": 13.54,
+          "crag_calibration": {
+            "in_kb_top1_mean": 0.8129,
+            "in_kb_top1_min": 0.4185,
+            "out_kb_top1_mean": 0.5628,
+            "auroc_in_vs_out": 0.8479,
+            "in_kept_025": 24,
+            "out_drop_025": 0,
+            "in_kept_050": 23,
+            "out_drop_050": 9
+          },
+          "errors": 0
+        },
+        "d1_2b_q8_cascade_cuda": {
+          "ranking": {
+            "n": 24,
+            "recall_at_1": 0.9583,
+            "recall_at_4": 1.0,
+            "mrr_at_4": 0.9792
+          },
+          "latency_ms": {
+            "mean": 922.1,
+            "p50": 950.2,
+            "p95": 989.0,
+            "min": 796.5,
+            "max": 1007.5
+          },
+          "wall_dev24_sec": 22.13,
+          "crag_calibration": {
+            "in_kb_top1_mean": 0.7829,
+            "in_kb_top1_min": 0.1289,
+            "out_kb_top1_mean": 0.224,
+            "auroc_in_vs_out": 0.9542,
+            "in_kept_025": 23,
+            "out_drop_025": 14,
+            "in_kept_050": 21,
+            "out_drop_050": 20
+          },
+          "errors": 0
+        },
+        "d1_2b_q8_pairwise_cuda": {
+          "ranking": {
+            "n": 24,
+            "recall_at_1": 0.9583,
+            "recall_at_4": 1.0,
+            "mrr_at_4": 0.9792
+          },
+          "latency_ms": {
+            "mean": 891.4,
+            "p50": 896.4,
+            "p95": 944.8,
+            "min": 744.6,
+            "max": 1020.1
+          },
+          "wall_dev24_sec": 21.39,
+          "crag_calibration": {
+            "in_kb_top1_mean": 0.7955,
+            "in_kb_top1_min": 0.2966,
+            "out_kb_top1_mean": 0.2339,
+            "auroc_in_vs_out": 0.9708,
+            "in_kept_025": 24,
+            "out_drop_025": 13,
+            "in_kept_050": 21,
+            "out_drop_050": 20
+          },
+          "errors": 0
+        }
+      },
+      "repeatability_5x_q0_ms": {
+        "bge_reranker_v2_m3_cuda_fp16": [
+          119.1,
+          117.3,
+          116.2,
+          118.9,
+          118.8
+        ],
+        "d1_2b_q8_fanout_cuda": [
+          534.2,
+          539.2,
+          530.6,
+          532.6,
+          534.9
+        ],
+        "d1_2b_q8_cascade_cuda": [
+          854.7,
+          850.4,
+          857.7,
+          852.0,
+          854.0
+        ]
+      },
+      "d1_2b_q8_multimodal_diagrams_12": {
+        "accuracy": 0.9167,
+        "correct": "11/12",
+        "latency_ms": {
+          "mean": 1818.7,
+          "p50": 221.8,
+          "p95": 19442.8,
+          "min": 204.3,
+          "max": 19442.8
+        },
+        "details": [
+          {
+            "id": "DIAG-01",
+            "gold": "D",
+            "pred": "C",
+            "ok": false,
+            "conf": 0.422,
+            "ms": 19442.8
+          },
+          {
+            "id": "DIAG-02",
+            "gold": "C",
+            "pred": "C",
+            "ok": true,
+            "conf": 0.989,
+            "ms": 216.4
+          },
+          {
+            "id": "DIAG-03",
+            "gold": "A",
+            "pred": "A",
+            "ok": true,
+            "conf": 0.905,
+            "ms": 205.4
+          },
+          {
+            "id": "DIAG-04",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "conf": 0.443,
+            "ms": 204.5
+          },
+          {
+            "id": "DIAG-05",
+            "gold": "A",
+            "pred": "A",
+            "ok": true,
+            "conf": 0.616,
+            "ms": 224.3
+          },
+          {
+            "id": "DIAG-06",
+            "gold": "C",
+            "pred": "C",
+            "ok": true,
+            "conf": 0.723,
+            "ms": 204.3
+          },
+          {
+            "id": "DIAG-07",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "conf": 0.974,
+            "ms": 220.8
+          },
+          {
+            "id": "DIAG-08",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "conf": 0.974,
+            "ms": 227.1
+          },
+          {
+            "id": "DIAG-09",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "conf": 0.919,
+            "ms": 224.1
+          },
+          {
+            "id": "DIAG-10",
+            "gold": "A",
+            "pred": "A",
+            "ok": true,
+            "conf": 0.888,
+            "ms": 222.9
+          },
+          {
+            "id": "DIAG-11",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "conf": 0.76,
+            "ms": 226.1
+          },
+          {
+            "id": "DIAG-12",
+            "gold": "C",
+            "pred": "C",
+            "ok": true,
+            "conf": 0.51,
+            "ms": 205.6
+          }
+        ]
+      }
+    },
+    "exp2_lfm3_17b_q8_fair_tuned": {
+      "sampling": {
+        "temperature": 0.1,
+        "top_k": 50,
+        "repeat_penalty": 1.1
+      },
+      "max_tokens": 2048,
+      "dev24_rag": {
+        "label": "LFM3-1.7B-Q8_0_dev24_RAG",
+        "accuracy": 0.9583,
+        "correct": "23/24",
+        "fallback_count": 1,
+        "error_count": 0,
+        "wall_sec": 154.91,
+        "latency_ms": {
+          "mean": 23685.3,
+          "p50": 17594.7,
+          "p95": 41834.0,
+          "min": 7291.8,
+          "max": 47376.6
+        },
+        "mean_prompt_tokens": 1359.3,
+        "mean_completion_tokens": 980.2,
+        "max_completion_tokens": 2048,
+        "per_category": {
+          "hardware_os": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "network": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "ot_security": {
+            "correct": 5,
+            "total": 6,
+            "accuracy": 0.8333
+          },
+          "plc_scada": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "vmlu110_zs": {
+        "label": "LFM3-1.7B-Q8_0_VMLU110_ZS",
+        "accuracy": 0.7909,
+        "correct": "87/110",
+        "fallback_count": 20,
+        "error_count": 0,
+        "wall_sec": 612.82,
+        "latency_ms": {
+          "mean": 22018.9,
+          "p50": 17594.7,
+          "p95": 41942.1,
+          "min": 3115.3,
+          "max": 42100.4
+        },
+        "mean_prompt_tokens": 133.1,
+        "mean_completion_tokens": 1075.4,
+        "max_completion_tokens": 2048,
+        "per_category": {
+          "applied_informatics": {
+            "correct": 17,
+            "total": 20,
+            "accuracy": 0.85
+          },
+          "computer_architecture": {
+            "correct": 17,
+            "total": 20,
+            "accuracy": 0.85
+          },
+          "computer_network": {
+            "correct": 14,
+            "total": 18,
+            "accuracy": 0.7778
+          },
+          "electrical_engineering": {
+            "correct": 13,
+            "total": 18,
+            "accuracy": 0.7222
+          },
+          "metrology_engineer": {
+            "correct": 12,
+            "total": 14,
+            "accuracy": 0.8571
+          },
+          "operating_system": {
+            "correct": 14,
+            "total": 20,
+            "accuracy": 0.7
+          }
+        }
+      },
+      "cyber100_zs": {
+        "label": "LFM3-1.7B-Q8_0_Cyber100_ZS",
+        "accuracy": 0.81,
+        "correct": "81/100",
+        "fallback_count": 12,
+        "error_count": 0,
+        "wall_sec": 352.82,
+        "latency_ms": {
+          "mean": 14003.9,
+          "p50": 8917.5,
+          "p95": 42054.6,
+          "min": 2791.2,
+          "max": 42599.7
+        },
+        "mean_prompt_tokens": 125.4,
+        "mean_completion_tokens": 678.0,
+        "max_completion_tokens": 2048,
+        "per_category": {
+          "cybermetric_net_ot": {
+            "correct": 81,
+            "total": 100,
+            "accuracy": 0.81
+          }
+        }
+      }
+    },
+    "exp3_lfm3_vl_2b_q8_multimodal_and_text": {
+      "sampling": {
+        "temperature": 0.1,
+        "top_p": 1.0,
+        "top_k": 50,
+        "repeat_penalty": 1.1
+      },
+      "max_tokens": 2048,
+      "diagrams_12": {
+        "label": "LFM3-VL-2B-Q8_0_Diagrams12",
+        "accuracy": 0.75,
+        "correct": "9/12",
+        "fallback_count": 3,
+        "error_count": 0,
+        "wall_sec": 147.89,
+        "latency_ms": {
+          "mean": 23341.4,
+          "p50": 19942.3,
+          "p95": 46790.3,
+          "min": 9938.5,
+          "max": 46790.3
+        },
+        "mean_prompt_tokens": 652.2,
+        "mean_completion_tokens": 1264.3,
+        "max_completion_tokens": 2048,
+        "per_category": {
+          "diagram_hw": {
+            "correct": 1,
+            "total": 1,
+            "accuracy": 1.0
+          },
+          "diagram_network": {
+            "correct": 3,
+            "total": 4,
+            "accuracy": 0.75
+          },
+          "diagram_ot": {
+            "correct": 2,
+            "total": 2,
+            "accuracy": 1.0
+          },
+          "diagram_plc": {
+            "correct": 3,
+            "total": 5,
+            "accuracy": 0.6
+          }
+        },
+        "details": [
+          {
+            "id": "DIAG-01",
+            "gold": "D",
+            "pred": "A",
+            "ok": false,
+            "fallback": true,
+            "tok_out": 2048,
+            "ms": 41880.745050000085
+          },
+          {
+            "id": "DIAG-02",
+            "gold": "C",
+            "pred": "C",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 772,
+            "ms": 11465.759609000088
+          },
+          {
+            "id": "DIAG-03",
+            "gold": "A",
+            "pred": "A",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 873,
+            "ms": 20938.465728999974
+          },
+          {
+            "id": "DIAG-04",
+            "gold": "B",
+            "pred": "A",
+            "ok": false,
+            "fallback": true,
+            "tok_out": 2048,
+            "ms": 46790.26464000003
+          },
+          {
+            "id": "DIAG-05",
+            "gold": "A",
+            "pred": "A",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 1380,
+            "ms": 33166.2157090002
+          },
+          {
+            "id": "DIAG-06",
+            "gold": "C",
+            "pred": "C",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 695,
+            "ms": 14549.626420000095
+          },
+          {
+            "id": "DIAG-07",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 846,
+            "ms": 16459.82132900008
+          },
+          {
+            "id": "DIAG-08",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 735,
+            "ms": 13770.388007000065
+          },
+          {
+            "id": "DIAG-09",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 1676,
+            "ms": 26620.48689500011
+          },
+          {
+            "id": "DIAG-10",
+            "gold": "A",
+            "pred": "A",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 1362,
+            "ms": 18946.064719000104
+          },
+          {
+            "id": "DIAG-11",
+            "gold": "B",
+            "pred": "B",
+            "ok": true,
+            "fallback": false,
+            "tok_out": 689,
+            "ms": 9938.534363999906
+          },
+          {
+            "id": "DIAG-12",
+            "gold": "C",
+            "pred": "A",
+            "ok": false,
+            "fallback": true,
+            "tok_out": 2048,
+            "ms": 25569.900713000152
+          }
+        ]
+      },
+      "dev24_rag": {
+        "label": "LFM3-VL-2B-Q8_0_dev24_RAG",
+        "accuracy": 0.75,
+        "correct": "18/24",
+        "fallback_count": 6,
+        "error_count": 0,
+        "wall_sec": 182.99,
+        "latency_ms": {
+          "mean": 30030.3,
+          "p50": 33197.4,
+          "p95": 43424.5,
+          "min": 10989.7,
+          "max": 43664.6
+        },
+        "mean_prompt_tokens": 1359.3,
+        "mean_completion_tokens": 1430.6,
+        "max_completion_tokens": 2048,
+        "per_category": {
+          "hardware_os": {
+            "correct": 4,
+            "total": 6,
+            "accuracy": 0.6667
+          },
+          "network": {
+            "correct": 4,
+            "total": 6,
+            "accuracy": 0.6667
+          },
+          "ot_security": {
+            "correct": 4,
+            "total": 6,
+            "accuracy": 0.6667
+          },
+          "plc_scada": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "vmlu110_zs": {
+        "label": "LFM3-VL-2B-Q8_0_VMLU110_ZS",
+        "accuracy": 0.6455,
+        "correct": "71/110",
+        "fallback_count": 37,
+        "error_count": 0,
+        "wall_sec": 637.51,
+        "latency_ms": {
+          "mean": 22876.7,
+          "p50": 15550.0,
+          "p95": 42064.9,
+          "min": 2830.6,
+          "max": 42541.5
+        },
+        "mean_prompt_tokens": 133.1,
+        "mean_completion_tokens": 1114.4,
+        "max_completion_tokens": 2048,
+        "per_category": {
+          "applied_informatics": {
+            "correct": 16,
+            "total": 20,
+            "accuracy": 0.8
+          },
+          "computer_architecture": {
+            "correct": 14,
+            "total": 20,
+            "accuracy": 0.7
+          },
+          "computer_network": {
+            "correct": 10,
+            "total": 18,
+            "accuracy": 0.5556
+          },
+          "electrical_engineering": {
+            "correct": 9,
+            "total": 18,
+            "accuracy": 0.5
+          },
+          "metrology_engineer": {
+            "correct": 8,
+            "total": 14,
+            "accuracy": 0.5714
+          },
+          "operating_system": {
+            "correct": 14,
+            "total": 20,
+            "accuracy": 0.7
+          }
+        }
+      },
+      "cyber100_zs": {
+        "label": "LFM3-VL-2B-Q8_0_Cyber100_ZS",
+        "accuracy": 0.75,
+        "correct": "75/100",
+        "fallback_count": 16,
+        "error_count": 0,
+        "wall_sec": 405.43,
+        "latency_ms": {
+          "mean": 15862.8,
+          "p50": 10610.3,
+          "p95": 42068.1,
+          "min": 2933.9,
+          "max": 42125.9
+        },
+        "mean_prompt_tokens": 125.4,
+        "mean_completion_tokens": 773.8,
+        "max_completion_tokens": 2048,
+        "per_category": {
+          "cybermetric_net_ot": {
+            "correct": 75,
+            "total": 100,
+            "accuracy": 0.75
+          }
+        }
+      }
+    },
+    "exp4_qwen3_4b_q8_cuda": {
+      "sampling": {
+        "temperature": 0.0
+      },
+      "dev24_rag_gbnf": {
+        "label": "Qwen3-4B-Q8_0_dev24_RAG",
+        "accuracy": 1.0,
+        "correct": "24/24",
+        "fallback_count": 0,
+        "error_count": 0,
+        "wall_sec": 17.9,
+        "latency_ms": {
+          "mean": 2945.5,
+          "p50": 2611.3,
+          "p95": 4048.3,
+          "min": 1660.1,
+          "max": 5752.8
+        },
+        "mean_prompt_tokens": 1311.8,
+        "mean_completion_tokens": 2,
+        "max_completion_tokens": 2,
+        "per_category": {
+          "hardware_os": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "network": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "ot_security": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          },
+          "plc_scada": {
+            "correct": 6,
+            "total": 6,
+            "accuracy": 1.0
+          }
+        }
+      },
+      "vmlu110_zs_gbnf": {
+        "label": "Qwen3-4B-Q8_0_VMLU110_ZS",
+        "accuracy": 0.8,
+        "correct": "88/110",
+        "fallback_count": 0,
+        "error_count": 0,
+        "wall_sec": 11.55,
+        "latency_ms": {
+          "mean": 415.7,
+          "p50": 402.6,
+          "p95": 488.1,
+          "min": 224.6,
+          "max": 808.1
+        },
+        "mean_prompt_tokens": 91.0,
+        "mean_completion_tokens": 2,
+        "max_completion_tokens": 2,
+        "per_category": {
+          "applied_informatics": {
+            "correct": 13,
+            "total": 20,
+            "accuracy": 0.65
+          },
+          "computer_architecture": {
+            "correct": 19,
+            "total": 20,
+            "accuracy": 0.95
+          },
+          "computer_network": {
+            "correct": 16,
+            "total": 18,
+            "accuracy": 0.8889
+          },
+          "electrical_engineering": {
+            "correct": 15,
+            "total": 18,
+            "accuracy": 0.8333
+          },
+          "metrology_engineer": {
+            "correct": 9,
+            "total": 14,
+            "accuracy": 0.6429
+          },
+          "operating_system": {
+            "correct": 16,
+            "total": 20,
+            "accuracy": 0.8
+          }
+        }
+      },
+      "cyber100_zs_gbnf": {
+        "label": "Qwen3-4B-Q8_0_Cyber100_ZS",
+        "accuracy": 0.85,
+        "correct": "85/100",
+        "fallback_count": 0,
+        "error_count": 0,
+        "wall_sec": 8.74,
+        "latency_ms": {
+          "mean": 347.8,
+          "p50": 343.3,
+          "p95": 397.7,
+          "min": 259.4,
+          "max": 440.4
+        },
+        "mean_prompt_tokens": 81.8,
+        "mean_completion_tokens": 2,
+        "max_completion_tokens": 2,
+        "per_category": {
+          "cybermetric_net_ot": {
+            "correct": 85,
+            "total": 100,
+            "accuracy": 0.85
+          }
+        }
+      }
+    }
+  }
+}

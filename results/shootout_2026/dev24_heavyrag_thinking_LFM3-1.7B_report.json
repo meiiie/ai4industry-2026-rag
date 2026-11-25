@@ -1,0 +1,225 @@
+{
+  "config_name": "dev24_heavyrag_thinking_LFM3-1.7B",
+  "total_questions": 24,
+  "evaluated_with_gold": 24,
+  "correct": 6,
+  "accuracy": 0.25,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 21609.0,
+  "p50_total_ms": 21844.38,
+  "p95_total_ms": 22950.99,
+  "mean_retrieval_ms": 189.86,
+  "mean_llm_ms": 21608.52,
+  "wall_time_sec": 523.18,
+  "retrieval_recall_at_k": 0.9583,
+  "retrieval_mrr": 0.9097,
+  "route_counts": {
+    "fallback": 21,
+    "deep_cot": 3
+  },
+  "per_category_accuracy": {
+    "hardware_os": {
+      "correct": 2,
+      "total": 6,
+      "accuracy": 0.3333
+    },
+    "network": {
+      "correct": 2,
+      "total": 6,
+      "accuracy": 0.3333
+    },
+    "ot_security": {
+      "correct": 1,
+      "total": 6,
+      "accuracy": 0.1667
+    },
+    "plc_scada": {
+      "correct": 1,
+      "total": 6,
+      "accuracy": 0.1667
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "NET-01",
+      "category": "network",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9436,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Hai router OSPF kết nối trực tiếp qua đường cáp quang nhưng trạng thái lân cận liên tục kẹt ở EXSTART/EXCHANGE và log ghi nhận DBD retransmission. Nguyên nhân g"
+    },
+    {
+      "id": "NET-02",
+      "category": "network",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9032,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Một máy trạm mới cắm vào switch tầng 2 không truy cập được mạng, địa chỉ IP nhận được là 169.254.48.12/16. Nguyên nhân nào phù hợp nhất?"
+    },
+    {
+      "id": "NET-03",
+      "category": "network",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.8908,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Mạng con của xưởng sản xuất được quy hoạch là 192.168.10.0/26 với Default Gateway 192.168.10.1. Kỹ thuật viên gán IP tĩnh 192.168.10.65/26 cho máy tính giám sát"
+    },
+    {
+      "id": "NET-05",
+      "category": "network",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9116,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Kỹ sư mạng chạy lệnh ping 8.8.8.8 thành công với độ trễ 12ms nhưng trình duyệt không mở được bất kỳ trang web nào bằng tên miền. Cần kiểm tra thành phần nào đầu"
+    },
+    {
+      "id": "PLC-01",
+      "category": "plc_scada",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9141,
+      "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+      "question": "Trạm SCADA vẫn ping ICMP thành công tới PLC tại 192.168.10.25 nhưng toàn bộ tag Modbus/TCP báo Comm Fail / Bad Quality. Cổng tường lửa nào cần kiểm tra mở đầu t"
+    },
+    {
+      "id": "PLC-02",
+      "category": "plc_scada",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9718,
+      "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+      "question": "Khi SCADA gửi yêu cầu đọc thanh ghi Modbus Holding Registers tới PLC, Slave phản hồi mã ngoại lệ Exception Code 0x02 (Illegal Data Address). Nguyên nhân kỹ thuậ"
+    },
+    {
+      "id": "PLC-03",
+      "category": "plc_scada",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9334,
+      "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+      "question": "Trên tuyến bus RS-485 (Modbus RTU) dài 250m nối 12 biến tần, truyền thông thường xuyên báo lỗi CRC và mất khung khi tăng baudrate. Giải pháp vật lý đúng chuẩn k"
+    },
+    {
+      "id": "PLC-04",
+      "category": "plc_scada",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.963,
+      "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+      "question": "Một cảm biến áp suất xuất tín hiệu vòng dòng 4-20mA kết nối về kênh Analog Input của PLC. SCADA bất ngờ ghi nhận dòng đọc về là 0mA (dưới 3.6mA theo chuẩn NAMUR"
+    },
+    {
+      "id": "PLC-06",
+      "category": "plc_scada",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9671,
+      "top_doc": "Tài liệu Kỹ thuật: Chẩn đoán Sự cố PLC, SCADA và Truyền thông Công nghiệp",
+      "question": "Driver SCADA kết nối tới PLC Siemens S7-1200 qua giao thức S7comm (ISO-TSAP). Cặp thông số cổng mặc định và vị trí Rack/Slot chuẩn của S7-1200 là gì?"
+    },
+    {
+      "id": "HW-01",
+      "category": "hardware_os",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9359,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Sau khi kỹ thuật viên reset BIOS về mặc định, máy tính công nghiệp chạy Windows bị màn hình xanh BSOD mã 0x0000007B (INACCESSIBLE_BOOT_DEVICE) ngay lúc khởi độn"
+    },
+    {
+      "id": "HW-03",
+      "category": "hardware_os",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.863,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Một máy chủ Historian dùng mảng RAID 5 gồm 4 ổ cứng vật lý. Hiện tại 1 ổ bị lỗi đỏ và mảng chuyển sang trạng thái Degraded. Điều gì sẽ xảy ra nếu thêm 1 ổ nữa b"
+    },
+    {
+      "id": "HW-04",
+      "category": "hardware_os",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.8735,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Máy tính công nghiệp mỗi lần rút điện đều bị sai ngày giờ hệ thống và khi bật lại báo 'CMOS Checksum Bad - Press F1 to Run Setup'. Cách khắc phục đúng là gì?"
+    },
+    {
+      "id": "HW-05",
+      "category": "hardware_os",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.8573,
+      "top_doc": "Sổ tay Sửa chữa Phần cứng Máy tính và Hệ điều hành Công nghiệp",
+      "question": "Trong log dmesg của máy chủ Linux chạy dịch vụ thu thập dữ liệu xuất hiện dòng 'Out of memory: Killed process 4120 (collector)'. Nhận định nào đúng về cơ chế vừ"
+    },
+    {
+      "id": "SEC-01",
+      "category": "ot_security",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9146,
+      "top_doc": "Cẩm nang An toàn Thông tin Công nghiệp (OT / ICS Cybersecurity — IEC 62443 & NIST SP 800-82)",
+      "question": "Trong kiến trúc an toàn mạng công nghiệp theo mô hình Purdue (NIST SP 800-82 / IEC 62443), nhận định nào sau đây là KHÔNG đúng?"
+    },
+    {
+      "id": "SEC-03",
+      "category": "ot_security",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.8523,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Nhà máy muốn truyền dữ liệu lịch sử từ máy chủ Historian (mạng OT) sang mạng văn phòng IT để phân tích BI nhưng phải đảm bảo tuyệt đối về mặt vật lý không có bấ"
+    },
+    {
+      "id": "SEC-04",
+      "category": "ot_security",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.684,
+      "top_doc": "Guide",
+      "question": "Để phòng ngừa nguy cơ mã độc kiểu TRITON/TRISIS ghi đè logic vào bộ điều khiển an toàn SIS (Safety Instrumented System) trong lúc nhà máy đang vận hành bình thư"
+    },
+    {
+      "id": "SEC-05",
+      "category": "ot_security",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.7809,
+      "top_doc": "Sổ tay Chẩn đoán và Sửa chữa Mạng Máy tính Công nghiệp",
+      "question": "Vì giao thức Modbus/TCP nguyên bản (TCP/502) truyền dạng rõ và không xác thực, kẻ tấn công cùng VLAN có thể gửi lệnh giả mạo thay đổi setpoint PLC. Giải pháp bả"
+    },
+    {
+      "id": "SEC-06",
+      "category": "ot_security",
+      "gold": "C",
+      "predicted": "A",
+      "route": "fallback",
+      "retrieval_conf": 0.9424,
+      "top_doc": "Cẩm nang An toàn Thông tin Công nghiệp (OT / ICS Cybersecurity — IEC 62443 & NIST SP 800-82)",
+      "question": "Mã độc công nghiệp nào nổi tiếng với khả năng nói trực tiếp các giao thức lưới điện IEC 60870-5-104 (TCP/2404), IEC 61850 và DNP3 để đóng/cắt máy cắt trạm biến "
+    }
+  ]
+}

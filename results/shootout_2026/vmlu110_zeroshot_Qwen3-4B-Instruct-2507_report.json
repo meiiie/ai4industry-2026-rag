@@ -1,0 +1,254 @@
+{
+  "config_name": "vmlu110_zeroshot_Qwen3-4B-Instruct-2507",
+  "total_questions": 110,
+  "evaluated_with_gold": 110,
+  "correct": 82,
+  "accuracy": 0.7455,
+  "parseable_rate": 1.0,
+  "error_count": 0,
+  "mean_total_ms": 1442.01,
+  "p50_total_ms": 1432.51,
+  "p95_total_ms": 1786.13,
+  "mean_retrieval_ms": 0.0,
+  "mean_llm_ms": 1441.6,
+  "wall_time_sec": 158.66,
+  "retrieval_recall_at_k": null,
+  "retrieval_mrr": null,
+  "route_counts": {
+    "fast_logprob": 110
+  },
+  "per_category_accuracy": {
+    "applied_informatics": {
+      "correct": 14,
+      "total": 20,
+      "accuracy": 0.7
+    },
+    "computer_architecture": {
+      "correct": 19,
+      "total": 20,
+      "accuracy": 0.95
+    },
+    "computer_network": {
+      "correct": 14,
+      "total": 18,
+      "accuracy": 0.7778
+    },
+    "electrical_engineering": {
+      "correct": 14,
+      "total": 18,
+      "accuracy": 0.7778
+    },
+    "metrology_engineer": {
+      "correct": 7,
+      "total": 14,
+      "accuracy": 0.5
+    },
+    "operating_system": {
+      "correct": 14,
+      "total": 20,
+      "accuracy": 0.7
+    }
+  },
+  "wrong_examples": [
+    {
+      "id": "VMLU-20-0015",
+      "category": "operating_system",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hệ điều hành Windows 10 cung cấp giao diện người dùng (User interface) theo dạng nào?"
+    },
+    {
+      "id": "VMLU-20-0016",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Lịch sử phát triển của Hệ điều hành bùng nổ trong theo thời đại công nghệ điện tử nào?"
+    },
+    {
+      "id": "VMLU-20-0018",
+      "category": "operating_system",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Đâu là ưu điểm chính của Hệ thống xử lý đa chương (multiprogramming system)?"
+    },
+    {
+      "id": "VMLU-20-0022",
+      "category": "operating_system",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hệ điều hành nào sau đây đòi hỏi phải thực hiện đầy đủ các tác vụ: Quản lý tiến trình, Định thời CPU, Quản lý bộ nhớ, Quản lý cấp phát tài nguyên, Quản lý file?"
+    },
+    {
+      "id": "VMLU-11-0011",
+      "category": "applied_informatics",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Cho các số nguyên không dấu \nA = FA(16), \nB = 153(8), \nC = 200(10) \nHãy sắp xếp A, B, C theo thứ tự tăng dần"
+    },
+    {
+      "id": "VMLU-11-0013",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Giá trị số nhị phân 110101010 khi chuyển sang hệ thập lục phân (hệ cơ số đếm 16) sẽ bằng"
+    },
+    {
+      "id": "VMLU-11-0014",
+      "category": "applied_informatics",
+      "gold": "D",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Hãy cho biết sau đoạn lệnh sau biến a nhận giá trị bằng bao nhiêu? int a,b,c; b=10; c=20; a=b>c?100:200; A.a=0B.a=-1"
+    },
+    {
+      "id": "VMLU-11-0015",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Cho biết giá trị của các biến a,b,c sau khi thực hiện đoạn chương trình sau: int a,b,c; a=5; b=a++; c= a++ + ++b –1;"
+    },
+    {
+      "id": "VMLU-11-0020",
+      "category": "applied_informatics",
+      "gold": "A",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Windows: Cho biết cách xóa một tập tin hay thư mục mà không di chuyển vào Recycle Bin:"
+    },
+    {
+      "id": "VMLU-15-0008",
+      "category": "electrical_engineering",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Một BJT có cấu tạo để vùng base của nó rất mỏng và . . . . .."
+    },
+    {
+      "id": "VMLU-15-0015",
+      "category": "electrical_engineering",
+      "gold": "A",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Khi một chuyển mạch bằng BJT ngưng dẫn, thì V_{CE} xấp xỉ bằng . . . . . ."
+    },
+    {
+      "id": "VMLU-15-0016",
+      "category": "electrical_engineering",
+      "gold": "C",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Ba thông số quan trọng của BJT là beta, công suất tiêu tán lớn nhất, và . . . . . . . ."
+    },
+    {
+      "id": "VMLU-19-0005",
+      "category": "metrology_engineer",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Nếu các thiết bị đo có cùng cấp chính xác, thì phép đo trực tiếp có sai số:"
+    },
+    {
+      "id": "VMLU-19-0006",
+      "category": "metrology_engineer",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Để giảm nhỏ sai số hệ thống thường dùng phương pháp:"
+    },
+    {
+      "id": "VMLU-19-0009",
+      "category": "metrology_engineer",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Sai số tương đối là:"
+    },
+    {
+      "id": "VMLU-19-0011",
+      "category": "metrology_engineer",
+      "gold": "C",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Việc chuẩn hoá thiết bị đo thường được xác định theo:"
+    },
+    {
+      "id": "VMLU-19-0012",
+      "category": "metrology_engineer",
+      "gold": "A",
+      "predicted": "B",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Một vôn kế có giới hạn đo 250V, dùng vôn kế này đo điện áp 200V thì vôn kế chỉ 210V. Sai số tương đối của phép đo là:"
+    },
+    {
+      "id": "VMLU-19-0013",
+      "category": "metrology_engineer",
+      "gold": "B",
+      "predicted": "D",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Một vôn kế có sai số tầm đo ±1% ở tầm đo 300V, giới hạn sai số ở 120V là:"
+    },
+    {
+      "id": "VMLU-13-0006",
+      "category": "computer_network",
+      "gold": "B",
+      "predicted": "C",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Lớp nào trong mô hình OSI thực hiện việc chọn đường và chuyển tiếp thông tin; thực hiện kiểm soát luồng dữ liệu và cắt/hợp dữ liệu?"
+    },
+    {
+      "id": "VMLU-13-0010",
+      "category": "computer_network",
+      "gold": "B",
+      "predicted": "A",
+      "route": "fast_logprob",
+      "retrieval_conf": 0.0,
+      "top_doc": null,
+      "question": "Số thập phân nào là đúng nhất cho số nhị phân 10011101 ?"
+    }
+  ]
+}

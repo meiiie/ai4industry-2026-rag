@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai4industry-rag"
+version = "1.0.0"
+description = "Offline Industrial Technical MCQ RAG Engine (<=7B LLM) for AI4Industry Challenge 2026"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = [
+    "rag",
+    "offline-ai",
+    "industrial-ai",
+    "mcq",
+    "bge-m3",
+    "qwen3",
+    "vietnamese",
+    "ai4industry-2026",
+]
+dependencies = [
+    "liteparse>=2.0.0",
+    "pymupdf>=1.25.0",
+    "bm25s>=0.2.10",
+    "faiss-cpu>=1.9.0",
+    "numpy>=1.26.0",
+    "fastembed>=0.6.0",
+    "openai>=1.65.0",
+    "httpx>=0.28.0",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-multipart>=0.0.20",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "reportlab>=4.3.0",
+    "ruff>=0.8.0",
+]
+gpu = [
+    "torch>=2.4.0",
+    "transformers>=4.48.0",
+    "huggingface-hub>=0.28.0",
+]
+
+[project.scripts]
+indrag = "indrag.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/indrag", "harness"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = [".venv", ".agents", "scratch", "bin", ".models_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
