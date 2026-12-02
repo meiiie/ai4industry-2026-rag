@@ -56,6 +56,20 @@ def _build_parser() -> argparse.ArgumentParser:
     p_eval.add_argument("--reranker-backend", choices=["fastembed", "torch_cross_encoder", "http_rerank", "d1_systemone", "none"], default=None)
     p_eval.add_argument("--no-deep", action="store_true", help="Disable Stage-2 Deep Pass")
 
+    # eval-duel
+    p_duel = sub.add_parser(
+        "eval-duel",
+        help="Honest Live Duel 90s evaluation harness (free-form, multi-select, T/F, Python PoT math)",
+    )
+    p_duel.add_argument("dataset", type=Path, help="JSONL file of LiveDuelCase test cases")
+    p_duel.add_argument("--index", type=Path, default=None)
+    p_duel.add_argument("--out-dir", type=Path, default=Path("./results/live_duel"))
+    p_duel.add_argument("--name", type=str, default="live_duel")
+    p_duel.add_argument("--llm-backend", choices=["ollama", "vllm", "openai_compat", "mock"], default=None)
+    p_duel.add_argument("--model", type=str, default=None)
+    p_duel.add_argument("--embedding-backend", choices=["fastembed", "bge_m3", "ollama", "openai_compat", "hash"], default=None)
+    p_duel.add_argument("--reranker-backend", choices=["fastembed", "torch_cross_encoder", "http_rerank", "d1_systemone", "none"], default=None)
+
     # ablation
     p_abl = sub.add_parser("ablation", help="Run full 6-config ablation study for the 10%% technical report")
     p_abl.add_argument("dataset", type=Path)
@@ -171,6 +185,21 @@ def main() -> None:
                 out_dir=args.out_dir,
                 retrieval_mode=args.mode,
                 adaptive_deep=not args.no_deep,
+            )
+        )
+        console.print_json(json.dumps(asdict(report), ensure_ascii=False))
+        return
+
+    if args.command == "eval-duel":
+        from harness.live_duel_harness import run_live_duel_eval
+
+        pipe = IndustrialRAGPipeline(cfg)
+        report, _ = asyncio.run(
+            run_live_duel_eval(
+                pipe,
+                args.dataset,
+                run_name=args.name,
+                out_dir=args.out_dir,
             )
         )
         console.print_json(json.dumps(asdict(report), ensure_ascii=False))

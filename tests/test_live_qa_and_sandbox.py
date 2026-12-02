@@ -131,3 +131,31 @@ def test_total_inference_param_cap_audit_enforces_btc_ruling() -> None:
     )
     rep_bad = run_compliance_audit(root, settings=bad_cfg)
     assert rep_bad.passed is False
+
+
+def test_live_duel_harness_strict_grading() -> None:
+    from harness.live_duel_harness import LiveDuelCase, grade_live_duel_answer
+
+    case = LiveDuelCase(
+        id="D01",
+        category="table_lookup",
+        prompt="Ngưỡng logic 1 của RS-232?",
+        must_match_all=[r"-\s*3\s*V"],
+        must_not_match=[r"\+\s*3\s*V"],
+        require_python_verified=False,
+    )
+    ok, fails = grade_live_duel_answer(case, "Ngưỡng logic 1 của RS-232 là **-3V** [tr.102].", python_verified=False)
+    assert ok is True and fails == []
+
+    bad, fails2 = grade_live_duel_answer(case, "Ngưỡng logic 1 là +3V.", python_verified=False)
+    assert bad is False and len(fails2) == 2
+
+    calc_case = LiveDuelCase(
+        id="D02",
+        category="calculation",
+        prompt="Tính CRC I=101101 G=1101",
+        must_match_all=[r"101101\d{3}"],
+        require_python_verified=True,
+    )
+    bad_unverified, fails3 = grade_live_duel_answer(calc_case, "D = 101101010", python_verified=False)
+    assert bad_unverified is False and "PYTHON_NOT_VERIFIED" in fails3
