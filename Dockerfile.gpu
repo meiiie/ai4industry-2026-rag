@@ -1,0 +1,44 @@
+# =============================================================================
+# AI4Industry Challenge 2026 — Offline Competition GPU Container (NVIDIA A30/L40)
+# Runs BAAI/bge-m3 (0.568B) + BAAI/bge-reranker-v2-m3 (0.568B) on CUDA FP16
+# + FAISS + BM25s + SafePythonSandbox + Live Duel Console UI.
+# Phase-0 OCR uses llamaindex/OCRia-1 (Q8_0) via sibling `ocria-vlm` container
+# with LiteParse + OCRia-nano-1 pre-baked as instant CPU fallback.
+# =============================================================================
+FROM pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HF_HOME=/models/hf \
+    FASTEMBED_CACHE_PATH=/opt/models/fastembed \
+    INDRAG_OFFLINE_ONLY=true \
+    INDRAG_FASTEMBED_CACHE_DIR=/opt/models/fastembed
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    ca-certificates \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml README.md THIRD_PARTY_NOTICES.md ./
+COPY src ./src
+COPY harness ./harness
+COPY configs ./configs
+
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir --no-build-isolation ".[gpu]"
+
+# Pre-bake LiteParse + OCRia-nano-1 (~65MB) as zero-VRAM fallback for digital PDFs
+ARG PREBAKE_FALLBACK=true
+RUN if [ "$PREBAKE_FALLBACK" = "true" ]; then \
+      lit models pull ocria-nano; \
+    fi
+
+# Enforce 100% offline HuggingFace / Transformers at runtime
+ENV HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
+
+EXPOSE 8080
+CMD ["indrag", "serve", "--host", "0.0.0.0", "--port", "8080"]

@@ -28,18 +28,27 @@ from indrag.schemas import Chunk, ParentChunk, ParsedDocument
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+)$")
 _TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$")
 _CODE_FENCE_RE = re.compile(r"^\s*```")
+_HTML_TABLE_OPEN_RE = re.compile(r"^\s*<table\b", re.IGNORECASE)
+_HTML_TABLE_CLOSE_RE = re.compile(r"</table>", re.IGNORECASE)
 
 # Industrial technical identifier extraction (IP/CIDR, hex codes, PLC models, standards, electrical)
 INDUSTRIAL_CODE_PATTERNS = [
     re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}(?:/\d{1,2})?\b"),                     # IPv4 / CIDR
     re.compile(r"\b0x[0-9a-fA-F]{2,16}\b"),                                       # Hex error codes
-    re.compile(r"\b(?:RS-?485|RS-?232|RS-?422|RJ-?45|RJ-?11)\b", re.IGNORECASE),   # Serial / connectors
+    re.compile(r"\b(?:RS-?485IS|RS-?485|RS-?232|RS-?422|RJ-?45|RJ-?11|DB-?9|DB-?25)\b", re.IGNORECASE),
     re.compile(r"\b\d+(?:\.\d+)?-\d+(?:\.\d+)?\s*(?:mA|VDC|VAC|V|Hz)\b", re.I),   # 4-20mA, 0-10V
-    re.compile(r"\b\d+(?:\.\d+)?\s*(?:VDC|VAC|kV|mA|Ohm|Ω|Mbps|Gbps|bps)\b", re.I),
+    re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:VDC|VAC|kV|mA|Ohm|Ω|kbit/s|Mbit/s|Gbit/s|Mbps|Gbps|bps)\b", re.I),
     re.compile(r"\b(?:TCP|UDP)/\d{1,5}\b", re.IGNORECASE),                        # TCP/502, UDP/161
-    re.compile(r"\b(?:IEC|IEEE|ISO|NIST|RFC)[-\s]?\d+(?:[.-]\d+)*(?:[A-Za-z])?\b", re.I),
-    re.compile(r"\b(?:S7-\d{3,4}|FX\d[A-Z]?|Q\d{2}[A-Z]+|CompactLogix|ControlLogix|Modicon\s*M\d+)\b", re.I),
-    re.compile(r"\b(?:ERR[-_]?\d+|FAULT[-_]?\d+|FC\d{2}|VLAN\s*\d+|OSPF|BGP|RSTP|STP|DHCP|DNS|ARP|NAT|ACL|SNMP|Modbus|PROFINET|PROFIBUS|OPC\s*UA|DNP3|IEC[- ]?104)\b", re.I),
+    re.compile(r"\b(?:10BASE5|10BASE2|10BASE-T|10BASE-F|100BASE-TX|100BASE-T4|100BASE-FX|1000BASE-T)\b", re.I),
+    re.compile(r"\b(?:IEC|IEEE|ISO|EIA/TIA|DIN|NIST|RFC)[-\s]?\d+(?:[.-]\d+)*(?:[A-Za-z])?\b", re.I),
+    re.compile(r"\b(?:S7-\d{3,4}|FX\d[A-Z]?|Q\d{2}[A-Z]+|CompactLogix|ControlLogix|Modicon\s*[A-Z]?\d+)\b", re.I),
+    re.compile(
+        r"\b(?:ERR[-_]?\d+|FAULT[-_]?\d+|FC\d{2}|VLAN\s*\d+|OSPF|BGP|RSTP|STP|DHCP|DNS|ARP|NAT|ACL|SNMP"
+        r"|Modbus(?:\s*Plus|\s*RTU|\s*ASCII)?|PROFINET|PROFIBUS(?:-(?:DP|PA|FMS))?|OPC(?:\s*UA)?"
+        r"|DNP3|IEC[- ]?104|CANopen|DeviceNet|INTERBUS|AS-i|AS-Interface|Foundation\s*Fieldbus"
+        r"|CSMA/CD|CSMA/CA|TDMA|HDLC|UART|MBP|FISCO|4B5B|NRZ|Manchester|FSK)\b",
+        re.I,
+    ),
 ]
 
 _ERROR_TABLE_HINT = re.compile(
@@ -345,6 +354,25 @@ class IndustrialParentChildChunker:
                     )
                     continue
 
+                # 4. HTML <table> block (e.g. merged-cell tables from OCRia-1) — keep atomic!
+                if _HTML_TABLE_OPEN_RE.match(line):
+                    flush_text()
+                    html_tbl_lines = [line]
+                    if _HTML_TABLE_CLOSE_RE.search(line):
+                        i += 1
+                    else:
+                        i += 1
+                        while i < len(lines):
+                            html_tbl_lines.append(lines[i])
+                            if _HTML_TABLE_CLOSE_RE.search(lines[i]):
+                                i += 1
+                                break
+                            i += 1
+                    ensure_section(page.page_number)["blocks"].append(
+                        ("table", "\n".join(html_tbl_lines).strip(), page.page_number)
+                    )
+                    continue
+
                 buf_text.append(line)
                 i += 1
 
@@ -418,7 +446,7 @@ class IndustrialParentChildChunker:
     def _split_table_preserving_header(self, table_md: str) -> list[str]:
         """Keep table intact if <= 1.5x child_chunk_size; else split repeating header rows."""
         limit = int(self.child_chunk_size * 1.5)
-        if len(table_md) <= limit:
+        if len(table_md) <= limit or _HTML_TABLE_OPEN_RE.match(table_md):
             return [table_md]
 
         lines = table_md.splitlines()

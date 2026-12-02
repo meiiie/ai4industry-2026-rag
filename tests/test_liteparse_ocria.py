@@ -5,7 +5,15 @@ from pathlib import Path
 import pytest
 
 from harness.build_dev_dataset import generate_plc_scada_pdf
-from indrag.ingestion.liteparse_adapter import LiteParseOcriaAdapter
+from indrag.ingestion.liteparse_adapter import LiteParseOcriaAdapter, _clean_ocr_artifacts
+
+
+def test_clean_ocr_artifacts_fixes_ohm_doubling() -> None:
+    raw = "Trở kháng 300Ω2, tải song song 60Ω2 (120Ω2 tại mỗi đầu) và 54Ω."
+    cleaned = _clean_ocr_artifacts(raw)
+    assert "300Ω" in cleaned and "300Ω2" not in cleaned
+    assert "60Ω" in cleaned and "120Ω" in cleaned
+    assert "54Ω" in cleaned
 
 
 @pytest.mark.asyncio

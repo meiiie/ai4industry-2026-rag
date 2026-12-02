@@ -23,6 +23,14 @@ logger = logging.getLogger(__name__)
 
 _HEADING_RE = re.compile(r"^(#{1,6})\s+(.+)$", re.MULTILINE)
 _TABLE_RE = re.compile(r"\|[^|\n]+\|[^|\n]+\|")
+_OHM_OCR_FIX_RE = re.compile(r"(\d+)\s*Ω2\b")
+
+
+def _clean_ocr_artifacts(text: str) -> str:
+    """Fix systematic high-precision OCR artifacts on scanned technical PDFs (e.g. '120Ω2' -> '120Ω')."""
+    if not text:
+        return ""
+    return _OHM_OCR_FIX_RE.sub(r"\1Ω", text)
 
 
 def _make_doc_id(file_path: Path) -> str:
@@ -126,12 +134,19 @@ class LiteParseOcriaAdapter(DocumentParserPort):
 
         if raw_pages:
             for idx, rp in enumerate(raw_pages, start=1):
-                page_num = getattr(rp, "page_number", None) or getattr(rp, "page", None) or (page_offset + idx)
-                page_md = (
-                    getattr(rp, "markdown", None)
-                    or getattr(rp, "text", None)
-                    or ""
-                ).strip()
+                page_num = (
+                    getattr(rp, "page_num", None)
+                    or getattr(rp, "page_number", None)
+                    or getattr(rp, "page", None)
+                    or (page_offset + idx)
+                )
+                page_md = _clean_ocr_artifacts(
+                    (
+                        getattr(rp, "markdown", None)
+                        or getattr(rp, "text", None)
+                        or ""
+                    ).strip()
+                )
                 blocks = getattr(rp, "blocks", None) or []
                 has_tables = bool(_TABLE_RE.search(page_md)) or any(
                     (b.get("kind") == "table" if isinstance(b, dict) else getattr(b, "kind", "") == "table")
@@ -179,6 +194,7 @@ class LiteParseOcriaAdapter(DocumentParserPort):
             # Stream large PDFs in bounded page ranges to avoid Rust/ONNX OOM on 16GB hosts
             for start in range(1, total_pdf_pages + 1, batch_size):
                 end = min(total_pdf_pages, start + batch_size - 1)
+                tb = time.perf_counter()
                 batch_pages = self._parse_single_range(
                     file_path,
                     ocr_backend=ocr_backend,
@@ -187,6 +203,16 @@ class LiteParseOcriaAdapter(DocumentParserPort):
                     page_offset=start - 1,
                 )
                 pages.extend(batch_pages)
+                batch_chars = sum(len(p.markdown) for p in batch_pages)
+                logger.info(
+                    "LiteParse batch %d-%d/%d finished in %.1fs (%d pages, %d chars)",
+                    start,
+                    end,
+                    total_pdf_pages,
+                    time.perf_counter() - tb,
+                    len(batch_pages),
+                    batch_chars,
+                )
         else:
             pages = self._parse_single_range(
                 file_path,

@@ -28,6 +28,34 @@ FORBIDDEN_IMPORTS_PATTERNS = [
 ALLOWLIST_FILES = {"config.py", "compliance_audit.py"}
 
 
+# Known inference-time auxiliary model sizes (in billions of parameters)
+# Per official BTC ruling (2026-12-02): OCR preprocessing before user prompt does NOT count
+# toward the 7.0B cap; ALL models invoked AFTER user prompt (embed query + rerank + LLM) DO count!
+_KNOWN_MODEL_PARAMS_B: list[tuple[str, float]] = [
+    ("bge-m3", 0.568),
+    ("bge-reranker-v2-m3", 0.568),
+    ("qwen3-embedding-0.6b", 0.596),
+    ("qwen3-embedding:0.6b", 0.596),
+    ("paraphrase-multilingual-minilm-l12-v2", 0.118),
+    ("multilingual-e5-small", 0.118),
+    ("d1-2b", 2.0),
+    ("lfm3-1.7b", 1.73),
+    ("qwen3-4b", 4.022),
+    ("qwen3:4b", 4.022),
+]
+
+
+def estimate_model_params_b(model_name: str, fallback: float = 0.0) -> float:
+    low = (model_name or "").strip().lower()
+    if not low:
+        return fallback
+    for needle, size_b in _KNOWN_MODEL_PARAMS_B:
+        if needle in low:
+            return size_b
+    inferred = infer_params_b_from_model_name(low)
+    return inferred if inferred is not None else fallback
+
+
 @dataclass
 class AuditCheck:
     name: str
@@ -56,18 +84,37 @@ def run_compliance_audit(project_root: Path, settings: Settings | None = None) -
             )
         )
         inferred = infer_params_b_from_model_name(cfg.llm_model)
-        param_ok = cfg.llm_declared_params_b <= 7.0 and (inferred is None or inferred <= 7.0)
+        llm_params_b = max(
+            cfg.llm_declared_params_b,
+            estimate_model_params_b(cfg.llm_model, 0.0),
+            inferred or 0.0,
+        )
+        emb_params_b = 0.0 if cfg.embedding_backend == "hash" else estimate_model_params_b(cfg.embedding_model, 0.568)
+        rerank_params_b = (
+            0.0 if cfg.reranker_backend == "none" else estimate_model_params_b(cfg.reranker_model, 0.568)
+        )
+        deep_params_b = 0.0
         deep_detail = ""
-        if cfg.deep_llm_model:
+        if cfg.deep_llm_model and cfg.deep_llm_model != cfg.llm_model:
             deep_inf = infer_params_b_from_model_name(cfg.deep_llm_model)
-            deep_ok = cfg.deep_llm_declared_params_b <= 7.0 and (deep_inf is None or deep_inf <= 7.0)
-            param_ok = param_ok and deep_ok
-            deep_detail = f"; deep={cfg.deep_llm_model} ({cfg.deep_llm_declared_params_b}B)"
+            deep_params_b = max(cfg.deep_llm_declared_params_b, deep_inf or 0.0)
+            deep_detail = f" + deep({cfg.deep_llm_model}={deep_params_b:.3f}B)"
+
+        total_infer_b = round(llm_params_b + emb_params_b + rerank_params_b + deep_params_b, 3)
+        param_ok = (
+            cfg.llm_declared_params_b <= cfg.max_model_params_b
+            and (inferred is None or inferred <= cfg.max_model_params_b)
+            and total_infer_b <= cfg.max_model_params_b
+        )
         checks.append(
             AuditCheck(
-                "llm_param_cap_7b",
+                "total_inference_param_cap_7b",
                 param_ok,
-                f"model={cfg.llm_model}, declared={cfg.llm_declared_params_b}B, inferred={inferred}B (cap=7.0B){deep_detail}",
+                (
+                    f"TOTAL={total_infer_b:.3f}B <= {cfg.max_model_params_b:.1f}B "
+                    f"[llm({cfg.llm_model}={llm_params_b:.3f}B) + emb({emb_params_b:.3f}B) "
+                    f"+ rerank({rerank_params_b:.3f}B){deep_detail}; OCR preprocessing excluded per BTC ruling]"
+                ),
             )
         )
         urls_ok = all(
@@ -78,6 +125,7 @@ def run_compliance_audit(project_root: Path, settings: Settings | None = None) -
                 cfg.embedding_base_url,
                 cfg.reranker_url,
                 cfg.d1_multimodal_url,
+                cfg.ocria_vlm_base_url,
             )
             if u
         )
@@ -88,7 +136,7 @@ def run_compliance_audit(project_root: Path, settings: Settings | None = None) -
                 (
                     f"llm={cfg.llm_base_url}, deep={cfg.deep_llm_base_url or 'shared'}, "
                     f"emb={cfg.embedding_base_url}, rerank={cfg.reranker_url or 'in-process'}, "
-                    f"d1_mm={cfg.d1_multimodal_url or 'auto'}"
+                    f"ocria_vlm={cfg.ocria_vlm_base_url or 'off'}, d1_mm={cfg.d1_multimodal_url or 'auto'}"
                 ),
             )
         )

@@ -25,10 +25,11 @@ def _build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     # ingest
-    p_ing = sub.add_parser("ingest", help="Parse KB directory (LiteParse + OCRia-nano-1) and build FAISS + BM25s index")
+    p_ing = sub.add_parser("ingest", help="Parse KB directory (OCRia-1 VLM / LiteParse) and build FAISS + BM25s index")
     p_ing.add_argument("kb_dir", type=Path, help="Directory containing KB documents (PDF, MD, TXT, CSV, images)")
     p_ing.add_argument("--index", type=Path, default=None, help="Output index directory")
-    p_ing.add_argument("--parser", choices=["auto", "liteparse", "pymupdf"], default=None)
+    p_ing.add_argument("--parser", choices=["auto", "ocria_vlm", "liteparse", "pymupdf"], default=None)
+    p_ing.add_argument("--ocria-vlm-url", type=str, default=None, help="Local OCRia-1 server URL (e.g. http://127.0.0.1:8095/v1)")
     p_ing.add_argument("--embedding-backend", choices=["fastembed", "bge_m3", "ollama", "openai_compat", "hash"], default=None)
     p_ing.add_argument("--context-mode", choices=["heuristic", "llm", "none"], default=None)
 
@@ -90,6 +91,8 @@ def _settings_from_args(args: argparse.Namespace) -> Settings:
         overrides["index_dir"] = args.index
     if getattr(args, "parser", None) is not None:
         overrides["parser_backend"] = args.parser
+    if getattr(args, "ocria_vlm_url", None) is not None:
+        overrides["ocria_vlm_base_url"] = args.ocria_vlm_url
     if getattr(args, "embedding_backend", None) is not None:
         overrides["embedding_backend"] = args.embedding_backend
     if getattr(args, "reranker_backend", None) is not None:
@@ -110,6 +113,9 @@ def main() -> None:
     if args.command == "audit-offline":
         from harness.compliance_audit import run_compliance_audit
 
+        if args.env_file is not None and not args.env_file.is_file():
+            console.print(f"[red]Env file not found: {args.env_file}[/red]")
+            raise SystemExit(2)
         aud_settings = Settings(_env_file=args.env_file) if args.env_file else None
         report = run_compliance_audit(args.root, settings=aud_settings)
         title = (

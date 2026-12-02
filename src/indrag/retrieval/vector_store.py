@@ -30,6 +30,7 @@ class LocalVectorStore:
         self._faiss_index: faiss.Index | None = None
         self._chunk_ids: list[str] = []
         self._sparse_inverted: dict[int, list[tuple[int, float]]] = {}
+        self._doc_sources: dict[str, str] = {}
         self._conn: sqlite3.Connection | None = None
 
     def _connect(self) -> sqlite3.Connection:
@@ -89,6 +90,7 @@ class LocalVectorStore:
         embeddings: np.ndarray,
         embedding_model: str,
         sparse_weights: list[dict[int, float]] | None = None,
+        doc_sources: dict[str, str] | None = None,
     ) -> None:
         """Overwrite and persist parents, chunks, and normalized FAISS vectors."""
         if len(chunks) != embeddings.shape[0]:
@@ -172,6 +174,7 @@ class LocalVectorStore:
         elif self.sparse_path.exists():
             self.sparse_path.unlink()
 
+        self._doc_sources = dict(doc_sources or {})
         self.manifest_path.write_text(
             json.dumps(
                 {
@@ -180,6 +183,7 @@ class LocalVectorStore:
                     "embedding_dim": dim,
                     "embedding_model": embedding_model,
                     "has_learned_sparse": bool(self._sparse_inverted),
+                    "doc_sources": self._doc_sources,
                     "chunk_ids": self._chunk_ids,
                 },
                 ensure_ascii=False,
@@ -195,6 +199,7 @@ class LocalVectorStore:
         manifest = json.loads(self.manifest_path.read_text(encoding="utf-8"))
         self._faiss_index = faiss.read_index(str(self.faiss_path))
         self._chunk_ids = list(manifest["chunk_ids"])
+        self._doc_sources = dict(manifest.get("doc_sources") or {})
         self._sparse_inverted = {}
         if self.sparse_path.exists():
             raw_inv = json.loads(self.sparse_path.read_text(encoding="utf-8"))
@@ -203,6 +208,14 @@ class LocalVectorStore:
             }
         self._connect()
         return manifest
+
+    def get_doc_source_path(self, doc_id: str) -> Path | None:
+        raw = self._doc_sources.get(doc_id)
+        if raw:
+            p = Path(raw)
+            if p.is_file():
+                return p
+        return None
 
     @property
     def is_loaded(self) -> bool:

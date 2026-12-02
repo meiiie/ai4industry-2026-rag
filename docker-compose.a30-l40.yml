@@ -1,0 +1,121 @@
+# =============================================================================
+# AI4Industry Challenge 2026 — Official NVIDIA A30 (24GB) / L40 (48GB) Stack
+#
+# Verified Compliance (HaUI BTC Ruling 2026-12-02 21:39):
+#   Phase 0 (Preprocessing OCR before user prompt -> NOT counted in 7B cap):
+#     - `ocria-vlm`: llamaindex/OCRia-1 (Q8_0 GGUF + mmproj-f16, 34/34 = 100%)
+#       Runs ONLY during `scripts/ingest_on_site.sh`, then stops to free 100% VRAM.
+#   Phase 1-3 (Inference after user prompt -> TOTAL = 5.158B <= 7.00B):
+#     - `app`:  BAAI/bge-m3 (0.568B) + BAAI/bge-reranker-v2-m3 (0.568B) CUDA FP16
+#               + FAISS + BM25s + SafePythonSandbox (0B) + Live Duel UI (:8080)
+#     - `vllm`: Qwen/Qwen3-4B-Instruct-2507 BF16 (4.022B, zero quantization loss)
+#   Total resident VRAM during live 90s duels: ~15 GB (fits A30 24GB & L40 48GB with 0 swaps).
+#
+# Usage on Competition Day:
+#   1. cp configs/competition_a30_l40_duel.env .env
+#   2. Put BTC's sealed PDF into ./data/raw_pdfs/live_match/
+#   3. ./scripts/ingest_on_site.sh ./data/raw_pdfs/live_match
+#   4. Open http://127.0.0.1:8080 (Live Duel Console)
+# =============================================================================
+
+services:
+  # ---------------------------------------------------------------------------
+  # Phase 0 ONLY: llamaindex/OCRia-1 (Q8_0) via llama.cpp CUDA server
+  # Start with `--profile ocr`, ingest PDF -> FAISS+SQLite+BM25s, then stop!
+  # ---------------------------------------------------------------------------
+  ocria-vlm:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    profiles: ["ocr"]
+    command: >
+      -m /models/OCRia-1-GGUF/${OCRIA_GGUF_FILE:-OCRia-1-Q8_0.gguf}
+      --mmproj /models/OCRia-1-GGUF/${OCRIA_MMPROJ_FILE:-mmproj-OCRia-1-f16.gguf}
+      --host 0.0.0.0
+      --port 8095
+      -ngl 99
+      -c ${OCRIA_CTX_SIZE:-32768}
+      --parallel ${INDRAG_OCRIA_VLM_CONCURRENCY:-4}
+      --reasoning-budget 0
+      --temp 0
+    volumes:
+      - ./models:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - offline_net
+
+  # ---------------------------------------------------------------------------
+  # Phase 1-3 Inference LLM: Qwen3-4B-Instruct-2507 BF16 (4.022B, Apache-2.0)
+  # ---------------------------------------------------------------------------
+  vllm:
+    image: vllm/vllm-openai:latest
+    profiles: ["duel"]
+    environment:
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      - VLLM_USAGE_STATS_ENABLED=0
+    command: >
+      --model /models/${VLLM_MODEL_DIR:-Qwen3-4B-Instruct-2507}
+      --served-model-name ${INDRAG_LLM_MODEL:-Qwen/Qwen3-4B-Instruct-2507}
+      --dtype bfloat16
+      --max-model-len 8192
+      --enable-prefix-caching
+      --gpu-memory-utilization ${VLLM_GPU_MEM_UTIL:-0.60}
+    volumes:
+      - ./models:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - offline_net
+
+  # ---------------------------------------------------------------------------
+  # Live Duel RAG App: BGE-M3 + BGE-Reranker-v2-m3 (CUDA FP16) + FAISS + BM25s
+  # + SafePythonSandbox PoT + Live Duel Console UI (127.0.0.1:8080)
+  # ---------------------------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - .env
+    environment:
+      - INDRAG_OFFLINE_ONLY=true
+      - INDRAG_MAX_MODEL_PARAMS_B=7.0
+      - HF_HOME=/models/hf
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./models:/models:ro
+      - ./.models_cache:/app/.models_cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - offline_net
+      - local_ui_net
+
+networks:
+  # Internal isolated network for LLM & OCR containers (zero internet egress)
+  offline_net:
+    driver: bridge
+    internal: true
+  # Local host-only UI bridge so operator browser reaches 127.0.0.1:8080 cleanly
+  local_ui_net:
+    driver: bridge

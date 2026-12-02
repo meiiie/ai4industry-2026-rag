@@ -22,6 +22,7 @@ from indrag.retrieval.hybrid_retriever import IndustrialHybridRetriever, Retriev
 from indrag.retrieval.reranker import BaseReranker, create_reranker
 from indrag.retrieval.vector_store import LocalVectorStore
 from indrag.schemas import Chunk, MCQPrediction, MCQQuestion, ParentChunk, ParsedDocument
+from indrag.solver.live_qa_solver import LiveQARequest, LiveQAResponse, LiveQASolver
 from indrag.solver.mcq_solver import AdaptiveMCQSolver
 
 logger = logging.getLogger(__name__)
@@ -56,6 +57,13 @@ class IndustrialRAGPipeline:
             ocr_backend=self.settings.liteparse_ocr_backend,
             dpi=self.settings.liteparse_dpi,
             num_workers=self.settings.liteparse_num_workers,
+            ocria_vlm_base_url=self.settings.ocria_vlm_base_url,
+            ocria_vlm_model=self.settings.ocria_vlm_model,
+            ocria_vlm_concurrency=self.settings.ocria_vlm_concurrency,
+            ocria_vlm_timeout_sec=self.settings.ocria_vlm_timeout_sec,
+            ocria_vlm_max_tokens=self.settings.ocria_vlm_max_tokens,
+            ocria_vlm_force_all_pages=self.settings.ocria_vlm_force_all_pages,
+            offline_only=self.settings.offline_only,
         )
         self.chunker = IndustrialParentChildChunker(
             child_chunk_size=self.settings.child_chunk_size,
@@ -73,6 +81,7 @@ class IndustrialRAGPipeline:
         self._deep_llm_initialized = False
         self._retriever: IndustrialHybridRetriever | None = None
         self._solver: AdaptiveMCQSolver | None = None
+        self._live_qa: LiveQASolver | None = None
 
     @property
     def embedder(self) -> BaseEmbedder:
@@ -122,6 +131,21 @@ class IndustrialRAGPipeline:
             )
         return self._solver
 
+    @property
+    def live_qa(self) -> LiveQASolver:
+        if self._live_qa is None:
+            self._live_qa = LiveQASolver(
+                settings=self.settings,
+                retriever=self.retriever,
+                llm=self.llm,
+            )
+        return self._live_qa
+
+    async def ask_live(self, req: LiveQARequest) -> LiveQAResponse:
+        if not self.store.is_loaded:
+            self.load_index()
+        return await self.live_qa.answer(req)
+
     def load_index(self) -> dict:
         manifest = self.store.load()
         self.bm25.load()
@@ -156,14 +180,18 @@ class IndustrialRAGPipeline:
         all_parents: list[ParentChunk] = []
         all_chunks: list[Chunk] = []
         parsers_used: dict[str, int] = {}
+        doc_sources: dict[str, str] = {}
         total_pages = 0
         parse_ms = 0.0
 
+        ckpt_dir = Path(self.settings.index_dir) / "ocr_checkpoints"
         for fpath in files:
-            doc: ParsedDocument = await self.parser.parse(fpath)
+            parse_opts = {"checkpoint_jsonl": str(ckpt_dir / f"{fpath.stem}.jsonl")}
+            doc: ParsedDocument = await self.parser.parse(fpath, options=parse_opts)
             parse_ms += doc.parse_time_ms
             total_pages += doc.page_count
             parsers_used[doc.parser_used] = parsers_used.get(doc.parser_used, 0) + 1
+            doc_sources[doc.doc_id] = doc.source_path
 
             parents, chunks = self.chunker.chunk_document(doc)
             all_parents.extend(parents)
@@ -193,6 +221,7 @@ class IndustrialRAGPipeline:
             embeddings=embeddings,
             embedding_model=self.embedder.model_name,
             sparse_weights=sparse_weights,
+            doc_sources=doc_sources,
         )
         self.bm25.build(all_chunks)
 

@@ -1,7 +1,34 @@
 """Verify recursive overlap chunking & Markdown table atomicity."""
 
-from indrag.ingestion.chunker import FixedRecursiveSplitter, IndustrialParentChildChunker
+from indrag.ingestion.chunker import (
+    FixedRecursiveSplitter,
+    IndustrialParentChildChunker,
+    extract_technical_codes,
+)
 from indrag.schemas import ParsedDocument, ParsedPage
+
+
+def test_extract_technical_codes_fieldbus_and_ethernet() -> None:
+    text = (
+        "Mạng PROFIBUS-DP (RS-485, DB-9), MBP theo IEC 1158-2 tốc độ 31,25 kbit/s, "
+        "DeviceNet, INTERBUS, AS-i, Foundation Fieldbus, 100BASE-TX dùng 4B5B và CSMA/CD."
+    )
+    codes = {c.lower() for c in extract_technical_codes(text)}
+    for expected in (
+        "profibus-dp",
+        "rs-485",
+        "db-9",
+        "iec 1158-2",
+        "31,25 kbit/s",
+        "devicenet",
+        "interbus",
+        "as-i",
+        "foundation fieldbus",
+        "100base-tx",
+        "4b5b",
+        "csma/cd",
+    ):
+        assert expected in codes, f"Missing {expected} in {codes}"
 
 
 def test_fixed_splitter_actually_applies_overlap() -> None:

@@ -53,6 +53,8 @@ _ALLOWED_LOCAL_HOSTNAMES = {
     "tei",
     "reranker",
     "embeddings",
+    "ocria-vlm",
+    "ocria_vlm",
     "app",
     "indrag",
 }
@@ -113,11 +115,18 @@ class Settings(BaseSettings):
     data_dir: Path = Path("./data")
     index_dir: Path = Path("./data/index")
 
-    # --- Document Parsing (CPU-first LiteParse + OCRia-nano-1) ---
-    parser_backend: Literal["liteparse", "pymupdf", "auto"] = "auto"
+    # --- Document Parsing (Phase-0 Preprocessing: OCRia-1 VLM Q8_0 + LiteParse CPU fallback) ---
+    # Per BTC ruling (2026-12-02), preprocessing OCR saved into DB does NOT count toward <= 7B cap.
+    parser_backend: Literal["ocria_vlm", "liteparse", "pymupdf", "auto"] = "auto"
     liteparse_ocr_backend: Literal["ocria-nano", "tesseract", "none"] = "ocria-nano"
     liteparse_dpi: int = 200
     liteparse_num_workers: int = 4
+    ocria_vlm_base_url: str = ""
+    ocria_vlm_model: str = "llamaindex/OCRia-1-Q8_0"
+    ocria_vlm_concurrency: int = 4
+    ocria_vlm_timeout_sec: float = 300.0
+    ocria_vlm_max_tokens: int = 3072
+    ocria_vlm_force_all_pages: bool = False
 
     # --- Chunking & Offline Contextual Enrichment ---
     child_chunk_size: int = 700
@@ -240,6 +249,7 @@ class Settings(BaseSettings):
                 ("embedding_base_url", self.embedding_base_url),
                 ("reranker_url", self.reranker_url),
                 ("d1_multimodal_url", self.d1_multimodal_url),
+                ("ocria_vlm_base_url", self.ocria_vlm_base_url),
             ]
             for name, url in endpoints:
                 if url and not is_local_or_internal_url(url):

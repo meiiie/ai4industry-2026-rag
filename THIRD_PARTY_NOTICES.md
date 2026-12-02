@@ -16,13 +16,14 @@ This project (`ai4industry-2026-rag`) was engineered for the **AI4Industry Chall
 
 ---
 
-## 2. Document Parsing & OCR
+## 2. Document Parsing & OCR (Phase-0 Preprocessing)
 
+- **OCRia-1 Weights (`llamaindex/OCRia-1` / `llamaindex/OCRia-1-GGUF`, Q8_0):** https://huggingface.co/llamaindex/OCRia-1 (OCRia-1 Model License based on AI Pubs Open RAIL-M; free for academic, non-profit research, student competition, evaluation, and personal use). Used strictly in Phase-0 preprocessing to transcribe scanned PDFs into the local vector/BM25 database before live inference (excluded from the `<= 7.0B` inference-time parameter cap per official HaUI BTC ruling on 2026-12-02).
 - **LiteParse:** https://github.com/run-llama/liteparse (Apache License 2.0).
 - **ONNX Runtime:** MIT License.
 - **OCRia-nano-1 Weights:** https://huggingface.co/llamaindex/OCRia-nano-1 (OCRia-nano-1 Model License based on AI Pubs Open RAIL-M; free for academic, non-profit research, evaluation, benchmarking, and personal use).
   - Citation: Markewich, Logan (2026). *OCRia-nano-1: distilling a 4B document VLM into an 8.1M-parameter CPU pipeline*. LlamaIndex Technical Report.
-- **PyMuPDF (`pymupdf`):** Optional local fallback parser only; primary parser is Apache-2.0 LiteParse.
+- **PyMuPDF (`pymupdf`):** Optional local fallback parser & PDF page renderer (for citation preview images).
 
 ---
 

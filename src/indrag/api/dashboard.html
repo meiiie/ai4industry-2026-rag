@@ -3,158 +3,513 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI4Industry 2026 — Industrial RAG-MCQ Inspector</title>
+  <title>AI4Industry 2026 — Live Duel RAG Console (&le;7B Offline)</title>
   <style>
-    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+    :root {
+      --bg: #070d19;
+      --card: #0f172a;
+      --surface: #131f37;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --ok-bg: #052e16;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin:0; background:var(--bg); color:var(--text); padding:24px; }
-    .wrap { max-width:1180px; margin:0 auto; display:grid; gap:18px; }
-    .header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
-    .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#1e293b; border:1px solid #334155; color:var(--accent); }
-    .badge.ok { color:var(--ok); border-color:#14532d; background:#052e16; }
-    .grid { display:grid; grid-template-columns: 1fr 1.15fr; gap:18px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
-    h1 { margin:0; font-size:20px; }
-    h2 { margin:0 0 12px; font-size:15px; color:#f3f4f6; }
-    label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; }
-    textarea, input { width:100%; background:#0f172a; color:var(--text); border:1px solid #334155; border-radius:8px; padding:10px; font-size:14px; }
-    textarea { min-height:92px; resize:vertical; }
-    .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    button { margin-top:14px; background:var(--accent); color:#0b1120; border:0; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; }
-    button:disabled { opacity:0.5; cursor:wait; }
-    .answer-box { display:flex; align-items:center; gap:16px; padding:14px; background:#0f172a; border-radius:10px; border:1px solid #1e3a5f; margin-bottom:14px; }
-    .letter { width:52px; height:52px; border-radius:12px; background:var(--ok); color:#052e16; font-size:28px; font-weight:800; display:grid; place-items:center; }
-    .meta-row { display:flex; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:4px; }
-    .chunk { border:1px solid var(--border); background:#0f172a; border-radius:8px; padding:12px; margin-bottom:10px; }
-    .chunk-head { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--accent); margin-bottom:6px; flex-wrap:wrap; }
-    .scores { font-family:ui-monospace, Consolas, monospace; font-size:11px; color:#cbd5e1; }
-    pre { white-space:pre-wrap; word-break:break-word; margin:0; font-size:13px; line-height:1.45; color:#d1d5db; }
-    .probs { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0; }
-    .prob-cell { background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:8px; text-align:center; font-size:12px; }
-    .bar { height:5px; background:#1f2937; border-radius:4px; overflow:hidden; margin-top:5px; }
-    .bar > div { height:100%; background:var(--accent); }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .wrap { max-width: 1480px; margin: 0 auto; display: grid; gap: 14px; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; padding: 12px 16px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    }
+    h1 { margin: 0; font-size: 18px; letter-spacing: 0.2px; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: #1e293b; border: 1px solid #334155; color: var(--accent);
+    }
+    .badge.ok { color: var(--ok); border-color: #166534; background: var(--ok-bg); }
+    .badge.warn { color: var(--warn); border-color: #78350f; background: #451a03; }
+    .timer {
+      font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-weight: 800;
+      padding: 4px 12px; border-radius: 999px; background: #1e293b; color: #38bdf8;
+      border: 1px solid #334155; cursor: pointer;
+    }
+    .timer.low { color: #fca5a5; border-color: #991b1b; background: #450a0a; }
+    .prompt-bar {
+      background: var(--card); border: 1px solid #1e3a5f; border-radius: 12px; padding: 14px;
+      display: grid; gap: 10px;
+    }
+    .prompt-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: stretch; }
+    textarea {
+      width: 100%; min-height: 74px; max-height: 220px; resize: vertical;
+      background: #070d19; color: var(--text); border: 1px solid #334155; border-radius: 10px;
+      padding: 12px 14px; font-size: 15px; line-height: 1.45;
+    }
+    textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .btn {
+      background: var(--accent); color: #041322; border: 0; padding: 10px 18px;
+      border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn.secondary {
+      background: #1e293b; color: var(--text); border: 1px solid #334155; font-weight: 600;
+    }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+    .controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: #0b1324; color: var(--muted); border: 1px solid #334155; cursor: pointer;
+    }
+    .pill.active { background: #0c4a6e; color: #e0f2fe; border-color: var(--accent); }
+    .hint { font-size: 12px; color: var(--muted); }
+    .workspace { display: grid; grid-template-columns: 1.15fr 1fr 0.95fr; gap: 14px; align-items: start; }
+    @media (max-width: 1120px) { .workspace { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; display: grid; gap: 10px;
+    }
+    .card-title {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted);
+    }
+    .answer-hero {
+      background: #062112; border: 2px solid #16a34a; border-radius: 12px; padding: 16px;
+      font-size: 18px; line-height: 1.55; color: #f0fdf4; white-space: pre-wrap;
+    }
+    .answer-hero strong { color: #4ade80; font-weight: 900; }
+    .answer-empty {
+      background: #0b1324; border: 1px dashed #334155; border-radius: 12px; padding: 18px;
+      font-size: 14px; color: var(--muted);
+    }
+    .meta-line { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .py-box {
+      background: #071324; border: 1px solid #0284c7; border-radius: 10px; padding: 10px 12px;
+      display: grid; gap: 6px;
+    }
+    .py-out {
+      font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-weight: 700;
+      color: #7dd3fc; white-space: pre-wrap; margin: 0;
+    }
+    details summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+    pre.code {
+      font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #cbd5e1;
+      background: #020617; padding: 10px; border-radius: 8px; overflow-x: auto; margin: 6px 0 0;
+    }
+    .chunk {
+      border: 1px solid var(--border); background: #0b1324; border-radius: 10px; padding: 10px 12px;
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    .chunk:hover, .chunk.selected { border-color: var(--accent); background: #0f1d36; }
+    .chunk-head {
+      display: flex; justify-content: space-between; gap: 8px; font-size: 12px;
+      color: var(--accent); font-weight: 700; margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .chunk-body {
+      font-size: 13px; line-height: 1.45; color: #cbd5e1; white-space: pre-wrap;
+      word-break: break-word; max-height: 180px; overflow-y: auto; margin: 0;
+    }
+    .pdf-pane {
+      background: #020617; border: 1px solid #334155; border-radius: 10px; overflow: hidden;
+      min-height: 360px; display: grid; place-items: center; position: relative;
+    }
+    .pdf-pane img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+    .pdf-nav { display: flex; gap: 6px; align-items: center; }
+    .mini-btn {
+      background: #1e293b; color: var(--text); border: 1px solid #334155;
+      border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    dialog:modal {
+      background: var(--card); color: var(--text); border: 1px solid #334155; border-radius: 14px;
+      padding: 18px; max-width: min(94vw, 980px); max-height: 92vh; overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.78); overflow: hidden; overscroll-behavior: contain;
+    }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
+    .zoom-img { max-width: 100%; height: auto; display: block; border-radius: 8px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="header">
+    <header class="header">
       <div>
-        <h1>AI4Industry 2026 — Industrial RAG-MCQ Inspector</h1>
-        <div id="sysMeta" style="font-size:12px;color:#9ca3af;margin-top:4px">Đang kiểm tra hệ thống offline...</div>
+        <h1>AI4Industry 2026 &mdash; Live Duel RAG Console</h1>
+        <div id="sysMeta" class="sub">Đang kiểm tra trạng thái hệ thống offline...</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="badges">
         <span class="badge ok" id="offlineBadge">100% OFFLINE</span>
-        <span class="badge" id="modelBadge">LLM <= 7B</span>
-        <span class="badge" id="parserBadge">OCRia-nano-1</span>
+        <span class="badge ok" id="capBadge">INFERENCE &le; 7.0B</span>
+        <span class="badge" id="modelBadge">Qwen3-4B</span>
+        <span class="timer" id="matchTimer" title="Bấm để reset đồng hồ 90s (hoặc phím F2)">90.0s</span>
+        <button type="button" class="btn secondary" id="openIngestBtn">Nạp PDF mới</button>
       </div>
-    </div>
+    </header>
 
-    <div class="grid">
-      <div class="card">
-        <h2>Câu hỏi tình huống kỹ thuật (A/B/C/D)</h2>
-        <label>Mô tả triệu chứng / Log lỗi / Thông số</label>
-        <textarea id="q">SCADA vẫn ping được PLC Siemens S7-1200 tại 192.168.10.25 nhưng toàn bộ tag Modbus/TCP hiển thị trạng thái Comm Fail / Bad Quality. Cần kiểm tra cổng tường lửa nào đầu tiên?</textarea>
-        <div class="opts">
-          <div><label>A</label><input id="optA" value="UDP/161 (SNMP)" /></div>
-          <div><label>B</label><input id="optB" value="TCP/502 (Modbus/TCP)" /></div>
-          <div><label>C</label><input id="optC" value="TCP/22 (SSH)" /></div>
-          <div><label>D</label><input id="optD" value="UDP/53 (DNS)" /></div>
-        </div>
-        <button id="solveBtn" onclick="solve()">Chẩn đoán & Truy xuất bằng chứng</button>
+    <section class="prompt-bar" aria-label="Ô nhập câu hỏi thi đấu">
+      <div class="prompt-row">
+        <textarea id="promptInput" autofocus placeholder="Gõ nhanh câu hỏi hoặc dán cả đề + đáp án (Enter gửi ngay | Shift+Enter xuống dòng | Esc xóa nhanh)..."></textarea>
+        <button type="button" class="btn" id="askBtn">TRẢ LỜI<br /><span style="font-size:11px;font-weight:600">(Enter)</span></button>
       </div>
+      <div class="controls">
+        <div class="pills" role="group" aria-label="Chế độ suy luận">
+          <button type="button" class="pill active" data-mode="auto">Tự động (Nhanh + Python PoT)</button>
+          <button type="button" class="pill" data-mode="concise">Tra cứu siêu ngắn</button>
+          <button type="button" class="pill" data-mode="calculation">Ép tính bằng Python</button>
+        </div>
+        <div class="hint">Phím tắt: <b>Enter</b> chạy &middot; <b>Shift+Enter</b> xuống dòng &middot; <b>Esc</b> làm mới &middot; <b>F2</b> reset 90s</div>
+      </div>
+    </section>
 
-      <div class="card">
-        <h2>Kết quả suy luận & Bằng chứng RAG</h2>
-        <div id="result">
-          <div style="color:#9ca3af;font-size:13px">Nhập câu hỏi và bấm <b>Chẩn đoán</b> để xem điểm BM25, Dense, Cross-Encoder, đường dẫn Fast/Deep và trích dẫn tài liệu.</div>
+    <main class="workspace">
+      <section class="card" aria-label="Kết luận trọng tâm">
+        <div class="card-title">
+          <span>1. Đáp án trọng tâm</span>
+          <span id="typeBadge" class="badge">SẴN SÀNG</span>
         </div>
-      </div>
-    </div>
+        <div id="answerArea" class="answer-empty">
+          Nhập câu hỏi bất kỳ từ màn chiếu (VD: <i>"PROFIBUS 500 kbit/s dài tối đa bao nhiêu, trở kết thúc?"</i> hoặc <i>"Tính CRC I=110101 G=1011"</i>) rồi bấm <b>Enter</b>.
+        </div>
+        <div id="metaLine" class="meta-line"></div>
+        <div id="pythonArea"></div>
+      </section>
+
+      <section class="card" aria-label="Trích dẫn nguyên văn">
+        <div class="card-title">
+          <span>2. Trích dẫn tài liệu (Bấm để mở trang gốc)</span>
+          <span id="chunkCount" class="sub">0 đoạn</span>
+        </div>
+        <div id="chunksArea" style="display:grid;gap:8px"></div>
+      </section>
+
+      <section class="card" aria-label="Trang PDF gốc">
+        <div class="card-title">
+          <span id="pdfTitle">3. Ảnh trang PDF gốc</span>
+          <div class="pdf-nav">
+            <button type="button" class="mini-btn" id="prevPageBtn" disabled>&larr;</button>
+            <span id="pdfPageNum" class="sub">-</span>
+            <button type="button" class="mini-btn" id="nextPageBtn" disabled>&rarr;</button>
+          </div>
+        </div>
+        <div class="pdf-pane" id="pdfPane">
+          <span class="sub" style="padding:16px;text-align:center">Ảnh trang scan gốc sẽ tự hiện tại đây ngay khi có trích dẫn để kiểm tra bảng/sơ đồ trong 1 giây.</span>
+        </div>
+      </section>
+    </main>
   </div>
 
+  <dialog id="ingestDialog" closedby="any" aria-labelledby="ingestTitle">
+    <div class="dialog-head">
+      <h1 id="ingestTitle" style="font-size:16px;margin:0">Nạp tài liệu PDF mới khi bốc đề</h1>
+      <form method="dialog"><button class="mini-btn" value="close">Đóng (Esc)</button></form>
+    </div>
+    <div style="display:grid;gap:12px;min-width:min(82vw,480px)">
+      <div class="sub">Chọn file PDF/MD/TXT BTC vừa phát để hệ thống tự OCR + xây dựng lại FAISS &amp; BM25s cục bộ:</div>
+      <input type="file" id="pdfFileInput" accept=".pdf,.md,.txt" />
+      <div id="ingestStatus" class="sub"></div>
+      <button type="button" class="btn" id="uploadIngestBtn">Bắt đầu nạp &amp; đánh chỉ mục</button>
+    </div>
+  </dialog>
+
+  <dialog id="zoomDialog" closedby="any" aria-labelledby="zoomTitle">
+    <div class="dialog-head">
+      <h1 id="zoomTitle" style="font-size:15px;margin:0">Phóng to trang PDF gốc</h1>
+      <form method="dialog"><button class="mini-btn" value="close">Đóng (Esc)</button></form>
+    </div>
+    <img id="zoomImg" class="zoom-img" alt="Trang tài liệu gốc phóng to" />
+  </dialog>
+
 <script>
+let selectedMode = 'auto';
+let currentDocId = null;
+let currentPage = 1;
+let timerInterval = null;
+let timerStart = 0;
+
+function resetTimer(startNow = false) {
+  if (timerInterval) clearInterval(timerInterval);
+  const el = document.getElementById('matchTimer');
+  el.classList.remove('low');
+  if (!startNow) { el.textContent = '90.0s'; return; }
+  timerStart = performance.now();
+  timerInterval = setInterval(() => {
+    const left = Math.max(0, 90 - (performance.now() - timerStart) / 1000);
+    el.textContent = left.toFixed(1) + 's';
+    el.classList.toggle('low', left <= 15);
+    if (left <= 0) clearInterval(timerInterval);
+  }, 100);
+}
+
+// Safe DOM rendering for bold **text** without any raw innerHTML XSS sink
+function renderFormattedText(container, text) {
+  container.replaceChildren();
+  const lines = String(text || '').split('\n');
+  lines.forEach((line, lIdx) => {
+    const parts = line.split(/(\*\*[^*]+\*\*)/g);
+    for (const part of parts) {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        const strong = document.createElement('strong');
+        strong.textContent = part.slice(2, -2);
+        container.appendChild(strong);
+      } else {
+        container.appendChild(document.createTextNode(part));
+      }
+    }
+    if (lIdx < lines.length - 1) container.appendChild(document.createElement('br'));
+  });
+}
+
+function showPdfPage(docId, pageNum) {
+  if (!docId || !pageNum) return;
+  currentDocId = docId;
+  currentPage = Math.max(1, Number(pageNum));
+  document.getElementById('pdfPageNum').textContent = 'Trang ' + currentPage;
+  document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+  document.getElementById('nextPageBtn').disabled = false;
+
+  const pane = document.getElementById('pdfPane');
+  pane.replaceChildren();
+  const img = document.createElement('img');
+  const url = `/api/v1/page-image/${encodeURIComponent(docId)}/${currentPage}?dpi=150`;
+  img.src = url;
+  img.alt = `Trang ${currentPage}`;
+  img.title = 'Bấm để phóng to trang PDF gốc';
+  img.addEventListener('click', () => {
+    const zoomImg = document.getElementById('zoomImg');
+    zoomImg.src = `/api/v1/page-image/${encodeURIComponent(docId)}/${currentPage}?dpi=220`;
+    document.getElementById('zoomTitle').textContent = `Trang ${currentPage} — Tài liệu gốc`;
+    document.getElementById('zoomDialog').showModal();
+  });
+  img.addEventListener('error', () => {
+    pane.replaceChildren();
+    const msg = document.createElement('span');
+    msg.className = 'sub';
+    msg.style.padding = '16px';
+    msg.textContent = `Không tìm thấy file PDF gốc cho tài liệu (${docId}).`;
+    pane.appendChild(msg);
+  });
+  pane.appendChild(img);
+}
+
 async function loadHealth() {
   try {
     const r = await fetch('/health');
     const h = await r.json();
     document.getElementById('sysMeta').textContent =
-      `Index: ${h.index_loaded ? 'READY' : 'NOT LOADED'} | Embedding: ${h.embedding_model} | Reranker: ${h.reranker_model}`;
+      `Index: ${h.index_loaded ? 'READY' : 'CHƯA NẠP'} | Embed: ${h.embedding_model} | Rerank: ${h.reranker_model} | Parser: ${h.parser_backend}`;
     document.getElementById('modelBadge').textContent = `${h.llm_model} (${h.llm_declared_params_b}B)`;
-    document.getElementById('parserBadge').textContent = h.parser_backend;
     document.getElementById('offlineBadge').textContent = h.offline_only ? '100% OFFLINE' : 'NON-OFFLINE';
-  } catch (e) {
+    if (h.inference_budget_detail) {
+      const m = h.inference_budget_detail.match(/TOTAL=([0-9.]+B)/);
+      document.getElementById('capBadge').textContent = m ? `INFER ${m[1]} <= 7.0B` : 'INFER <= 7.0B';
+    }
+  } catch {
     document.getElementById('sysMeta').textContent = 'Không kết nối được /health';
   }
 }
 
-async function solve() {
-  const btn = document.getElementById('solveBtn');
+async function askLive() {
+  const input = document.getElementById('promptInput');
+  const prompt = input.value.trim();
+  if (!prompt) return;
+
+  const btn = document.getElementById('askBtn');
   btn.disabled = true;
-  document.getElementById('result').innerHTML = '<div style="color:#38bdf8">Đang truy xuất hybrid + rerank + suy luận...</div>';
+  resetTimer(true);
+
+  const ansArea = document.getElementById('answerArea');
+  ansArea.className = 'answer-empty';
+  ansArea.textContent = 'Đang truy hồi hybrid + rerank + suy luận...';
+  document.getElementById('pythonArea').replaceChildren();
+  document.getElementById('metaLine').replaceChildren();
+  document.getElementById('typeBadge').textContent = 'ĐANG XỬ LÝ...';
+
   try {
-    const payload = {
-      id: 'demo-1',
-      question: document.getElementById('q').value,
-      options: {
-        A: document.getElementById('optA').value,
-        B: document.getElementById('optB').value,
-        C: document.getElementById('optC').value,
-        D: document.getElementById('optD').value,
-      }
-    };
-    const res = await fetch('/api/v1/solve', {
+    const res = await fetch('/api/v1/ask', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(payload)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, mode: selectedMode, top_k: 6 }),
     });
     const d = await res.json();
     if (!res.ok) throw new Error(d.detail || JSON.stringify(d));
 
-    let probsHtml = '';
-    if (d.choice_probs && Object.keys(d.choice_probs).length) {
-      probsHtml = '<div class="probs">' + ['A','B','C','D'].map(k => {
-        const p = ((d.choice_probs[k] || 0) * 100).toFixed(1);
-        return `<div class="prob-cell"><b>${k}</b>: ${p}%<div class="bar"><div style="width:${p}%"></div></div></div>`;
-      }).join('') + '</div>';
+    ansArea.className = 'answer-hero';
+    renderFormattedText(ansArea, d.answer || '(Không có câu trả lời)');
+
+    const typeLabels = {
+      freeform: 'TRA CỨU NGẮN',
+      single_choice: '1 ĐÁP ÁN',
+      multi_select: 'NHIỀU ĐÁP ÁN',
+      true_false: 'ĐÚNG / SAI',
+      calculation: d.python_verified ? 'PYTHON VERIFIED' : 'TÍNH TOÁN',
+    };
+    const badge = document.getElementById('typeBadge');
+    badge.textContent = typeLabels[d.detected_type] || d.mode_used;
+    badge.className = d.python_verified ? 'badge ok' : 'badge';
+
+    const meta = document.getElementById('metaLine');
+    meta.replaceChildren();
+    [
+      `Tổng: ${d.total_ms} ms`,
+      `Truy hồi: ${d.retrieval_ms} ms`,
+      `LLM: ${d.llm_ms} ms`,
+      d.python_ms > 0 ? `Python: ${d.python_ms} ms` : null,
+      d.query_codes && d.query_codes.length ? `Mã: ${d.query_codes.join(', ')}` : null,
+    ].filter(Boolean).forEach((txt) => {
+      const s = document.createElement('span');
+      s.className = 'badge';
+      s.textContent = txt;
+      meta.appendChild(s);
+    });
+
+    const pyArea = document.getElementById('pythonArea');
+    pyArea.replaceChildren();
+    if (d.python_output || d.python_code) {
+      const box = document.createElement('div');
+      box.className = 'py-box';
+      const lbl = document.createElement('div');
+      lbl.style.fontSize = '12px';
+      lbl.style.fontWeight = '800';
+      lbl.style.color = d.python_verified ? '#4ade80' : '#f59e0b';
+      lbl.textContent = d.python_verified ? '[PYTHON SANDBOX VERIFIED]' : '[PYTHON SANDBOX ERROR]';
+      box.appendChild(lbl);
+
+      const outPre = document.createElement('pre');
+      outPre.className = 'py-out';
+      outPre.textContent = d.python_output || d.python_error || '';
+      box.appendChild(outPre);
+
+      if (d.python_code) {
+        const det = document.createElement('details');
+        const sum = document.createElement('summary');
+        sum.textContent = 'Xem code Python đã chạy';
+        const codePre = document.createElement('pre');
+        codePre.className = 'code';
+        codePre.textContent = d.python_code;
+        det.append(sum, codePre);
+        box.appendChild(det);
+      }
+      pyArea.appendChild(box);
     }
 
-    const chunksHtml = (d.retrieved_chunks || []).map((c, idx) => `
-      <div class="chunk">
-        <div class="chunk-head">
-          <span>[${idx+1}] ${c.doc_title} ${c.heading ? '| ' + c.heading : ''} (Trang ${c.page_number})</span>
-          <span class="scores">Final:${c.final_score} | Rerank:${c.rerank_score} | BM25:${c.bm25_score} | Dense:${c.dense_score}</span>
-        </div>
-        ${c.matched_codes && c.matched_codes.length ? `<div style="font-size:11px;color:#22c55e;margin-bottom:4px">Mã khớp: ${c.matched_codes.join(', ')}</div>` : ''}
-        <pre>${(c.content || '').replace(/</g, '&lt;')}</pre>
-      </div>
-    `).join('');
+    const chunks = d.retrieved_chunks || [];
+    document.getElementById('chunkCount').textContent = `${chunks.length} đoạn`;
+    const chunksArea = document.getElementById('chunksArea');
+    chunksArea.replaceChildren();
+    chunks.forEach((c, idx) => {
+      const card = document.createElement('div');
+      card.className = idx === 0 ? 'chunk selected' : 'chunk';
+      const head = document.createElement('div');
+      head.className = 'chunk-head';
+      const left = document.createElement('span');
+      left.textContent = `[${idx + 1}] Trang ${c.page_number} ${c.heading ? '| ' + c.heading : ''}`;
+      const right = document.createElement('span');
+      right.textContent = `Rerank:${c.rerank_score} | Final:${c.final_score}`;
+      head.append(left, right);
 
-    document.getElementById('result').innerHTML = `
-      <div class="answer-box">
-        <div class="letter">${d.predicted_answer}</div>
-        <div>
-          <div style="font-weight:700">Lộ trình: ${d.route_taken}</div>
-          <div class="meta-row">
-            <span>Tổng: ${d.total_ms} ms</span>
-            <span>Retrieval: ${d.retrieval_ms} ms</span>
-            <span>LLM: ${d.llm_ms} ms</span>
-            <span>RetConf: ${d.retrieval_confidence}</span>
-            <span>Margin: ${d.confidence_margin}</span>
-          </div>
-        </div>
-      </div>
-      ${probsHtml}
-      ${d.reasoning ? `<div class="chunk"><div class="chunk-head"><span>Lập luận / Đầu ra LLM</span></div><pre>${d.reasoning.replace(/</g, '&lt;')}</pre></div>` : ''}
-      <h2 style="margin-top:12px">Bằng chứng truy xuất (Top-${(d.retrieved_chunks||[]).length})</h2>
-      ${chunksHtml}
-    `;
-  } catch (e) {
-    document.getElementById('result').innerHTML = `<div style="color:#f87171">Lỗi: ${e.message}</div>`;
+      const body = document.createElement('pre');
+      body.className = 'chunk-body';
+      body.textContent = c.content || '';
+      card.append(head, body);
+      card.addEventListener('click', () => {
+        chunksArea.querySelectorAll('.chunk').forEach((n) => n.classList.remove('selected'));
+        card.classList.add('selected');
+        showPdfPage(c.doc_id, c.page_number);
+      });
+      chunksArea.appendChild(card);
+    });
+
+    if (chunks.length > 0) {
+      showPdfPage(chunks[0].doc_id, chunks[0].page_number);
+    }
+  } catch (err) {
+    ansArea.className = 'answer-empty';
+    ansArea.style.color = '#fca5a5';
+    ansArea.textContent = 'Lỗi: ' + err.message;
+    document.getElementById('typeBadge').textContent = 'LỖI';
+  } finally {
+    btn.disabled = false;
+    input.focus();
+  }
+}
+
+document.querySelectorAll('.pill').forEach((pill) => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+    pill.classList.add('active');
+    selectedMode = pill.dataset.mode;
+  });
+});
+
+document.getElementById('askBtn').addEventListener('click', askLive);
+document.getElementById('matchTimer').addEventListener('click', () => resetTimer(true));
+document.getElementById('prevPageBtn').addEventListener('click', () => showPdfPage(currentDocId, currentPage - 1));
+document.getElementById('nextPageBtn').addEventListener('click', () => showPdfPage(currentDocId, currentPage + 1));
+document.getElementById('openIngestBtn').addEventListener('click', () => document.getElementById('ingestDialog').showModal());
+
+document.getElementById('promptInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    askLive();
+  } else if (e.key === 'Escape') {
+    e.target.value = '';
+    resetTimer(false);
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'F2') { e.preventDefault(); resetTimer(true); }
+});
+
+// Fallback light-dismiss for browsers lacking native dialog[closedby="any"]
+if (!('closedBy' in HTMLDialogElement.prototype)) {
+  const outside = (e, dlg) => {
+    const r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+    let downOut = false;
+    dlg.addEventListener('pointerdown', (e) => { downOut = outside(e, dlg); });
+    dlg.addEventListener('pointerup', (e) => { if (downOut && outside(e, dlg)) dlg.close(); });
+  }
+}
+
+document.getElementById('uploadIngestBtn').addEventListener('click', async () => {
+  const fileEl = document.getElementById('pdfFileInput');
+  const statusEl = document.getElementById('ingestStatus');
+  const btn = document.getElementById('uploadIngestBtn');
+  if (!fileEl.files || !fileEl.files.length) { statusEl.textContent = 'Hãy chọn 1 file PDF/MD/TXT.'; return; }
+  const file = fileEl.files[0];
+  btn.disabled = true;
+  statusEl.textContent = `Đang tải lên và OCR + lập chỉ mục ${file.name} (${(file.size / 1048576).toFixed(2)} MB)...`;
+  try {
+    const buf = await file.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    const res = await fetch('/api/v1/upload-ingest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ filename: file.name, content_base64: btoa(bin) }),
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.detail || JSON.stringify(d));
+    statusEl.textContent = `Xong! ${d.stats.total_pages} trang -> ${d.stats.child_chunks} chunks trong ${(d.stats.total_ms / 1000).toFixed(1)}s.`;
+    await loadHealth();
+  } catch (err) {
+    statusEl.textContent = 'Lỗi nạp tài liệu: ' + err.message;
   } finally {
     btn.disabled = false;
   }
-}
+});
 
 loadHealth();
 </script>
